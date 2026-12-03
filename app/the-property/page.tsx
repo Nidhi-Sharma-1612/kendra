@@ -183,19 +183,19 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* Field guide: the wildflowers each cabin is named for */}
+      {/* Field guide: the plants behind each cabin's name */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-10 lg:px-14 lg:py-32">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
           <Reveal>
             <Eyebrow>A field guide to the names</Eyebrow>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-balance text-heather-900 sm:text-6xl">
-              Every cabin is named
-              <em className="block text-blossom-500">for a mountain plant.</em>
+              The stories
+              <em className="block text-blossom-500">behind the names.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Silverbells in April, laurel in May, blueberries on the ridges by late summer. Here&apos;s the plant behind each name.
+              Each name is inspired by the flowers, forests and natural beauty of the Smokies: silverbells in April, laurel in May, white pines all year.
             </p>
           </Reveal>
         </div>

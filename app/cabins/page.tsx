@@ -185,7 +185,7 @@ export default async function CabinsPage({
               cabins · {cabins.length} hideaways
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium sm:text-7xl">
-              Find your <em className="text-blossom-300">wildflower.</em>
+              Find your <em className="text-blossom-300">hideaway.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/80">
               Eleven studios for two and one family cabin, spread across{" "}
@@ -335,7 +335,7 @@ export default async function CabinsPage({
                 <SectionTitle
                   eyebrow="All cabins"
                   title="Twelve hideaways,"
-                  accent="each its own wildflower."
+                  accent="tucked into the trees."
                 />
               )
             }

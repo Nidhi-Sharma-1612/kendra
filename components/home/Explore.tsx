@@ -53,7 +53,7 @@ export function Explore() {
             </ul>
             <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-ink-600">
               <Navigation className="mt-0.5 size-4 shrink-0 text-blossom-500" aria-hidden />
-              Directions arrive after you book. The last stretch is a winding mountain road; 4WD or chains may be needed in winter.
+              Directions arrive after you book. The last stretch is a steep mountain road; in rain, mud, ice or snow, 4WD and/or chains may be needed.
             </p>
           </Reveal>
         </div>

@@ -9,7 +9,7 @@ import { Logo } from "./Navbar";
 const EXPLORE = [
   { href: "/cabins", label: "The cabins" },
   { href: "/the-property", label: "The Preserve & River Path" },
-  { href: "/specials", label: "Specials & add-ons" },
+  { href: "/specials", label: "Specials" },
   { href: "/smoky-mountain-guide", label: "Smoky Mountain Guide" },
   // Shown once there are real reviews in data/reviews.ts.
   ...(reviews.length ? [{ href: "/reviews", label: "Guest reviews" }] : []),
@@ -36,7 +36,7 @@ export function Footer() {
           <div>
             <Logo light />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
-              Twelve rustic cabins on a {site.acres}-acre preserve in the Smokies, designed and built for nature and romance.
+              Twelve rustic cabins on a {site.acres}-acre river preserve in the Smokies, designed and built for nature and romance.
             </p>
           </div>
 

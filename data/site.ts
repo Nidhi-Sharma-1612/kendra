@@ -39,12 +39,12 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** Drive times are approximate from the property. TODO(client): confirm. */
+/** Drive times from the property, confirmed by the owner (Dec 2026). */
 export const nearby = [
   { place: "Gatlinburg & the Parkway", time: "25 min", note: "Shops, dining and the Space Needle" },
   { place: "Pigeon Forge", time: "25 min", note: "Dollywood, shows and attractions" },
-  { place: "Great Smoky Mountains NP", time: "20 min", note: "Hiking, waterfalls and wildlife" },
-  { place: "Knoxville airport (TYS)", time: "1 hr", note: "The nearest airport" },
+  { place: "Great Smoky Mountains NP", time: "20–30 min", note: "Hiking, waterfalls and wildlife" },
+  { place: "Knoxville airport (TYS)", time: "1.5 hr", note: "The nearest airport" },
 ];
 
 const petLine = `$${site.pets.feePerDog} per dog, up to ${site.pets.maxDogs} dogs. Need an exception? Just ask us.`;
@@ -59,11 +59,11 @@ export const policies = {
     },
     {
       title: "Age & families",
-      body: `The primary renter must be ${site.minAge} or older. Mountain Laurel, our two-bedroom family cabin, welcomes children.`,
+      body: `The primary renter must be ${site.minAge} or older. Studios have a strict 2-guest maximum regardless of age; families are welcome in Mountain Laurel, our two-bedroom cabin.`,
     },
     { title: "Pets", body: `Pine Needle, Teaberry, Mountain Camellia and Sweetbriar welcome dogs: ${petLine}` },
     { title: "No smoking", body: "All cabins are non-smoking, inside and on the decks." },
-    { title: "Mountain roads", body: "The cabins sit up steep, winding gravel roads. In winter, a 4-wheel-drive vehicle or chains may be needed." },
+    { title: "Mountain roads", body: "Our cabins are reached by mountain roads that are steep, winding and gravel-covered in some areas. A two-wheel-drive vehicle is fine for most of the year, but in rain or mud, or in ice and snow, four-wheel drive and/or tire chains may be needed. Guests are responsible for having a vehicle, and any equipment, suited to the road and weather conditions during their stay." },
     { title: "Stairs", body: "Most cabins are reached by wooden stairs to the deck." },
   ],
 };

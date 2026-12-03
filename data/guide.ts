@@ -84,7 +84,7 @@ Have a slow breakfast, then head into the national park.
 
 ## Make it a little more special
 
-If you're celebrating, tell us before you arrive. We can have roses or chocolates waiting, or arrange an in-cabin couples massage or a private chef dinner. See our [specials and add-ons](/specials) for ideas.
+Planning to marry? Stay five nights or more and you can add a private elopement ceremony in the log chapel at Creekwalk Inn at Whisperwood Farm. See our [specials](/specials) for details.
 
 ## Our tips for two
 
@@ -149,7 +149,7 @@ From November into the new year, the towns light up. **Gatlinburg** and **Pigeon
 ## Winter road tips
 
 - **Some park roads close for the season.** The road to Kuwohi (formerly Clingmans Dome) and the Roaring Fork Motor Nature Trail close for the winter, and Newfound Gap Road can close temporarily in snow and ice.
-- **Our roads are mountain roads.** The cabins sit up steep, winding gravel roads. In winter weather, a 4-wheel-drive vehicle or chains may be needed.
+- **Our roads are mountain roads.** They're steep, winding and gravel-covered in places. In ice and snow, four-wheel drive and/or tire chains may be needed, so come prepared.
 - **Use our directions, not your GPS,** for the last stretch to the cabin.
 
 ## Cabin days

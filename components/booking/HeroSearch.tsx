@@ -306,7 +306,7 @@ export function HeroSearch({ initial, placement = "bottom", featured = false }: 
               <button type="button" onClick={() => setGuests((g) => Math.min(6, g + 1))} disabled={guests >= 6} className="grid size-9 place-items-center rounded-full border border-vellum text-heather-700 disabled:opacity-30" aria-label="More guests"><Plus className="size-4" /></button>
             </span>
           </div>
-          <p className="mt-4 border-t border-vellum pt-3 text-xs leading-relaxed text-ink-600">Our studios sleep 2. For 3–6 guests or families with children, Mountain Laurel has two bedrooms.</p>
+          <p className="mt-4 border-t border-vellum pt-3 text-xs leading-relaxed text-ink-600">Our studios have a strict 2-guest maximum, children included. For 3–6 guests or families with children, Mountain Laurel has two bedrooms.</p>
         </div>
       )}
     </div>

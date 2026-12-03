@@ -24,13 +24,13 @@ export function CabinsShowcase({ cabins, prices }: { cabins: Cabin[]; prices: Re
               <span className="h-px w-8 bg-sage-500/60" aria-hidden /> The cabins
             </p>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-heather-900 sm:text-6xl">
-              Twelve hideaways,
-              <em className="block text-blossom-500">each its own wildflower.</em>
+              Rustic and romantic,
+              <em className="block text-blossom-500">tucked into the trees.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Eleven studios for two and one two-bedroom family cabin, each named for a flower that grows on the mountain.
+              Twelve rustic mountain hideaways, each with its own name inspired by the flowers, forests, and natural beauty of the Smokies.
             </p>
           </Reveal>
         </div>

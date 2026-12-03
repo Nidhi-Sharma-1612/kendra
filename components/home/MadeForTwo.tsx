@@ -8,20 +8,18 @@ import { Reveal } from "@/components/ui/Reveal";
 const OCCASIONS = [
   { title: "Honeymoons", body: "Start married life by your own fire." },
   { title: "Anniversaries", body: "A quiet night to celebrate the years." },
-  { title: "Proposals", body: "Tell us the plan and we'll help set the scene." },
+  { title: "Elopements", body: "Stay five nights and add a private ceremony." },
   { title: "Just because", body: "No reason needed. Just the two of you." },
 ];
 
-// TODO(client): confirm these are still offered, and how guests request them (from the old Packages page).
-const EXTRAS = "Roses, chocolates or an in-cabin couples massage";
 
 // TODO(client): add one real guest review about a honeymoon or anniversary stay (Airbnb, VRBO or
 // Google), rendered as a short quote under the occasions. Never use an invented review.
 
 /**
  * "Celebrations": deep-heather band. One strong photo (bed, heart-shaped jacuzzi and fire in one
- * frame) stretched to the text column's height; text with the occasions as a plain list, a single
- * "we can arrange" line and a specific CTA.
+ * frame) stretched to the text column's height; text with the occasions as a plain list, the
+ * elopement special and a CTA to Specials. (No in-cabin extras: the owner has no staff for them.)
  */
 export function MadeForTwo() {
   return (
@@ -60,7 +58,7 @@ export function MadeForTwo() {
               <em className="block text-balance text-blossom-300">and no particular reason.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/75">
-              Tell us what you&apos;re celebrating, and we&apos;ll have the cabin ready for the two of you.
+              Whatever you&apos;re celebrating, there&apos;s a cabin in the woods with room for just the two of you.
             </p>
           </Reveal>
 
@@ -78,7 +76,7 @@ export function MadeForTwo() {
             <p className="mt-7 flex items-start gap-2.5 border-t border-paper/15 pt-6 text-sm leading-relaxed text-paper/80">
               <Sparkles className="mt-0.5 size-4 shrink-0 text-blossom-300" aria-hidden />
               <span>
-                <span className="font-semibold text-paper">We can arrange:</span> {EXTRAS}. Just mention it when you book.
+                <span className="font-semibold text-paper">Elope in the Smokies:</span> stay five nights or more and add a private ceremony in the log chapel at Creekwalk Inn at Whisperwood Farm ($599).
               </span>
             </p>
 
@@ -87,7 +85,7 @@ export function MadeForTwo() {
                 href="/specials"
                 className="group inline-flex items-center gap-3 rounded-full bg-paper py-2 pr-2 pl-7 font-semibold text-heather-900 transition hover:bg-blossom-100"
               >
-                Plan a celebration
+                See our specials
                 <span className="grid size-10 place-items-center rounded-full bg-heather-900 text-paper transition-transform group-hover:translate-x-0.5">
                   <ArrowRight className="size-4" aria-hidden />
                 </span>

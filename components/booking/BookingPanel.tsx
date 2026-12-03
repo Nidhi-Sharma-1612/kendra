@@ -29,7 +29,7 @@ function Stepper({ label, onClick, disabled, children }: { label: string; onClic
 function GuestPicker() {
   const { sleeps, petsAllowed, guests, dogs, setGuests, setDogs } = useStay();
   const rows = [
-    { label: "Guests", hint: `This cabin sleeps ${sleeps}`, value: guests, set: setGuests, min: 1, max: sleeps, show: true },
+    { label: "Guests", hint: sleeps === 2 ? "Strict 2-guest maximum, any age" : `This cabin sleeps ${sleeps}`, value: guests, set: setGuests, min: 1, max: sleeps, show: true },
     { label: "Dogs", hint: `$${DOG_FEE} each, up to ${site.pets.maxDogs}`, value: dogs, set: setDogs, min: 0, max: site.pets.maxDogs, show: petsAllowed },
   ];
   return (

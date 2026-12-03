@@ -42,17 +42,18 @@ export function Hero() {
           {/* Same line-and-label eyebrow as every other page */}
           <p className="rise label flex items-center gap-3 text-paper [text-shadow:0_1px_3px_rgb(0_0_0/0.5)]">
             <span className="h-px w-8 bg-blossom-300" aria-hidden />
-            {site.place}
-            <span className="hidden text-paper/80 sm:inline">· near Gatlinburg, Tennessee</span>
+            <span>
+              {site.name} <span className="text-paper/80">on {site.place} Preserve</span>
+            </span>
           </p>
 
           <h1 className="rise mt-5 max-w-4xl font-display font-medium text-paper" style={{ animationDelay: "80ms" }}>
-            <span className="block text-[2.75rem] leading-none tracking-[-0.01em] sm:text-6xl lg:text-7xl">Stay among the</span>
-            <em className="mt-1 block text-[4.25rem] leading-[0.95] tracking-[-0.02em] text-blossom-300 sm:text-[7rem] lg:text-[8.5rem]">wildflowers.</em>
+            <span className="block text-[2.6rem] leading-[0.95] tracking-[-0.01em] min-[400px]:text-[2.85rem] sm:text-7xl lg:text-[5.75rem]">A Little Wild.</span>
+            <em className="mt-1 block text-[2.6rem] leading-[0.95] tracking-[-0.02em] min-[400px]:text-[2.85rem] text-blossom-300 sm:text-7xl lg:text-[5.75rem]">Wonderfully Secluded.</em>
           </h1>
 
           <p className="rise mt-5 max-w-md text-base leading-relaxed text-paper/85 sm:text-lg" style={{ animationDelay: "160ms" }}>
-            Twelve rustic cabins on a thirty-acre preserve in the Smokies, designed and built for nature and romance.
+            Twelve rustic cabins on a thirty-acre river preserve in the Smokies, designed and built for nature and romance.
           </p>
 
           {/* Search widget: the main action, larger with a soft glow. Popovers open upward to stay on screen. */}

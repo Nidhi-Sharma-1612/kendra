@@ -250,7 +250,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
             </Section>
 
             {/* Sleeping */}
-            <Section id="sleeping" eyebrow="Sleeping" title="Where you'll sleep" intro={family ? `Sleeps ${cabin.sleeps} across two bedrooms. Children are welcome.` : "Built for two."}>
+            <Section id="sleeping" eyebrow="Sleeping" title="Where you'll sleep" intro={family ? `Sleeps ${cabin.sleeps} across two bedrooms. Children are welcome.` : "Built for two: a strict 2-guest maximum, children included."}>
               <div className="grid gap-4 sm:grid-cols-3">
                 {sleeping(cabin).map(({ icon: Icon, title, note, photo }) => (
                   <figure key={title} className="relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[1.5rem] bg-heather-900 p-2.5 text-paper">
@@ -294,7 +294,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
                     <li>Check-in after {site.checkIn}</li>
                     <li>Checkout by {site.checkOut}</li>
                     <li>Primary renter {site.minAge}+</li>
-                    <li>{family ? "Children welcome" : "Built for two adults"}</li>
+                    <li>{family ? "Children welcome" : "Strict 2-guest maximum, any age"}</li>
                     <li>{cabin.pets ? `Dogs welcome: $${site.pets.feePerDog} each, up to ${site.pets.maxDogs}` : "No pets"}</li>
                     <li>No smoking</li>
                   </ul>
@@ -305,7 +305,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
                       <KeyRound className="mr-1.5 inline size-4 text-blossom-500" aria-hidden />
                       Electronic check-in; details are sent before you arrive
                     </li>
-                    <li>Steep, winding gravel roads; 4WD or chains may be needed in winter</li>
+                    <li>Steep, winding roads, gravel in places; 4WD and/or chains may be needed in rain, mud, ice or snow</li>
                     <li>Wooden stairs up to the deck</li>
                   </ul>
                 </KnowCard>

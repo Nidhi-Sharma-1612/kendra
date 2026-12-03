@@ -35,7 +35,7 @@ const GROUPS = [
       },
       {
         title: "Age & families",
-        body: `The primary renter on every booking must be ${site.minAge} or older. Our studios are built for two; Mountain Laurel, our two-bedroom family cabin, welcomes children.`,
+        body: `The primary renter on every booking must be ${site.minAge} or older; it doesn't mean children aren't allowed. Our studio cabins have a strict 2-guest maximum regardless of age, so they can't take a couple with a child. Families are welcome in Mountain Laurel, our two-bedroom cabin.`,
       },
       {
         title: "No smoking",
@@ -43,7 +43,7 @@ const GROUPS = [
       },
       {
         title: "Firewood",
-        body: "Every cabin has a wood-burning fireplace. Ask us about firewood when you book.",
+        body: "Every cabin has a wood-burning fireplace. Please bring your own firewood.",
       },
     ],
   },
@@ -73,7 +73,7 @@ const GROUPS = [
     rows: [
       {
         title: "Mountain roads",
-        body: "The cabins sit up steep, winding gravel roads. In winter, a 4-wheel-drive vehicle or chains may be needed.",
+        body: "Our cabins are reached by mountain roads that are steep, winding and gravel-covered in some areas. A two-wheel-drive vehicle is fine for most of the year, but in rain or mud, or in ice and snow, four-wheel drive and/or tire chains may be needed. Guests are responsible for having a vehicle, and any equipment, suited to the road and weather conditions during their stay.",
       },
       {
         title: "Stairs",

@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { cabins } from "@/data/cabins";
 import { site } from "@/data/site";
 
-const TOPICS = ["Booking question", "Pets", "Celebrating an occasion", "Specials & add-ons", "Current reservation", "Something else"];
+const TOPICS = ["Booking question", "Pets", "Celebrating an occasion", "Specials", "Current reservation", "Something else"];
 
 type FieldName = "name" | "email" | "phone" | "topic" | "cabin" | "dates" | "message";
 type Errors = Partial<Record<FieldName, string>>;
