@@ -4,6 +4,7 @@ import { allPosts } from "@/lib/guide";
 import { FeaturedPost, PostCard } from "@/components/guide/PostCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { BookDirect } from "@/components/home/BookDirect";
+import { getPageSections, str } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Smoky Mountain Guide",
@@ -11,11 +12,15 @@ export const metadata: Metadata = {
     "Local ideas for the Great Smoky Mountains: when to see fall color, waterfall hikes, romantic weekends and winter trips, from your hosts near Gatlinburg.",
 };
 
+// Re-render at most hourly: picks up new/edited admin-panel posts without fetching every request.
+export const revalidate = 3600;
+
 export default async function GuidePage({
   searchParams,
 }: PageProps<"/smoky-mountain-guide">) {
-  const { category } = await searchParams;
-  const posts = allPosts();
+  const [{ category }, sections] = await Promise.all([searchParams, getPageSections("smoky-mountain-guide")]);
+  const hero = sections.hero ?? {};
+  const posts = await allPosts();
   const categories = Array.from(new Set(posts.map((p) => p.category)));
   const active =
     typeof category === "string" && (categories as string[]).includes(category)
@@ -35,14 +40,17 @@ export default async function GuidePage({
               Mountain Guide
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-heather-900 sm:text-7xl">
-              Notes from
-              <em className="block text-blossom-500">the mountain.</em>
+              {str(hero, "title", "Notes from")}
+              <em className="block text-blossom-500">{str(hero, "accent", "the mountain.")}</em>
             </h1>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Seasons, trails and slow days out. Local ideas for making the most
-              of your time in the Smokies, from your hosts on the mountain.
+              {str(
+                hero,
+                "intro",
+                "Seasons, trails and slow days out. Local ideas for making the most of your time in the Smokies, from your hosts on the mountain.",
+              )}
             </p>
           </Reveal>
         </div>

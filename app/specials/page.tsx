@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { specials, type Special } from "@/data/specials";
 import { Reveal } from "@/components/ui/Reveal";
 import { BookDirect } from "@/components/home/BookDirect";
+import { getPageSections, img, str } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Specials",
@@ -125,13 +126,20 @@ function SpecialSection({ s, i }: { s: Special; i: number }) {
   );
 }
 
-export default function SpecialsPage() {
+// Re-render at most hourly: picks up admin-panel edits without fetching on every request.
+export const revalidate = 3600;
+
+export default async function SpecialsPage() {
+  const sections = await getPageSections("specials");
+  const hero = sections.hero ?? {};
+  const helpCard = sections.helpCard ?? {};
+
   return (
     <>
       {/* Hero: full-bleed photo, heading bottom-left */}
       <section className="relative isolate flex min-h-[62svh] items-end">
         <div className="absolute inset-0 -z-10 overflow-hidden bg-heather-950">
-          <Image src="/images/passion-flower/02.jpg" alt="A cabin bed facing a lit stone fireplace, with a heart-shaped jacuzzi beside it" fill priority sizes="100vw" className="object-cover" />
+          <Image src={img(hero, "image", "/images/passion-flower/02.jpg")} alt="A cabin bed facing a lit stone fireplace, with a heart-shaped jacuzzi beside it" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-heather-950/40" aria-hidden />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(42_32_48/0.85),transparent_65%)]" aria-hidden />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(42_32_48/0.6),transparent_65%)]" aria-hidden />
@@ -140,11 +148,11 @@ export default function SpecialsPage() {
           <div className="rise max-w-3xl">
             <Eyebrow dark>Specials</Eyebrow>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-balance sm:text-7xl">
-              Stay a little longer,
-              <em className="block text-blossom-300">slow down a little more.</em>
+              {str(hero, "title", "Stay a little longer,")}
+              <em className="block text-blossom-300">{str(hero, "accent", "slow down a little more.")}</em>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80">
-              A private elopement in the Smokies, a quiet midweek escape, or a full week in the woods.
+              {str(hero, "intro", "A private elopement in the Smokies, a quiet midweek escape, or a full week in the woods.")}
             </p>
           </div>
         </div>
@@ -180,7 +188,7 @@ export default function SpecialsPage() {
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-10 lg:px-14">
         <div className="flex flex-col gap-5 rounded-[1.75rem] border border-vellum bg-paper-deep/60 p-7 sm:p-9 md:flex-row md:items-center md:justify-between">
           <h2 className="font-display text-3xl leading-tight font-medium text-heather-900 sm:text-4xl">
-            Questions about a special? <em className="text-blossom-500">Just ask.</em>
+            {str(helpCard, "heading", "Questions about a special?")} <em className="text-blossom-500">{str(helpCard, "accent", "Just ask.")}</em>
           </h2>
           <div className="flex shrink-0 flex-wrap gap-3">
             <a href={site.phoneHref} className={primary}>

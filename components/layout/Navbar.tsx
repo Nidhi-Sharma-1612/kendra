@@ -21,13 +21,13 @@ export function Logo({ light = false }: { light?: boolean }) {
 }
 
 /** "Find your cabin" in the site's pill-with-arrow style. */
-function FindCabin({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+function FindCabin({ label = "Find your cabin", className = "", compact = false }: { label?: string; className?: string; compact?: boolean }) {
   return (
     <Link
       href="/cabins"
       className={`group items-center gap-2.5 rounded-full bg-heather-900 py-1.5 pl-5 ${compact ? "pr-5 xl:pr-1.5" : "pr-1.5"} text-sm font-semibold whitespace-nowrap text-paper transition hover:bg-heather-700 ${className}`}
     >
-      Find your cabin
+      {label}
       <span className={`size-8 place-items-center rounded-full bg-paper text-heather-900 transition-transform group-hover:translate-x-0.5 ${compact ? "hidden xl:grid" : "grid"}`}>
         <ArrowRight className="size-3.5" aria-hidden />
       </span>
@@ -40,7 +40,7 @@ function FindCabin({ className = "", compact = false }: { className?: string; co
  * Desktop: centred links with a rose underline that draws in on hover and stays under the current
  * page. Phones: a full-height menu with large serif links, numbered like the field guide.
  */
-export function Navbar() {
+export function Navbar({ bookLabel = "Find your cabin" }: { bookLabel?: string }) {
   const pathname = usePathname();
   // The menu is open for the page it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -102,7 +102,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <FindCabin compact className="hidden h-11 sm:inline-flex" />
+          <FindCabin label={bookLabel} compact className="hidden h-11 sm:inline-flex" />
           <button
             type="button"
             onClick={toggle}
@@ -146,7 +146,7 @@ export function Navbar() {
                   );
                 })}
               </ul>
-              <FindCabin className="mt-8 flex justify-between self-stretch py-2 pl-6 text-base" />
+              <FindCabin label={bookLabel} className="mt-8 flex justify-between self-stretch py-2 pl-6 text-base" />
               <p className="label mt-auto pt-10 text-sage-700">
                 {site.place} · near Gatlinburg, Tennessee
               </p>

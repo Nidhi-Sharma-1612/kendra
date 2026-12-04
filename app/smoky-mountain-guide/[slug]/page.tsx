@@ -21,7 +21,8 @@ import { ReadingProgress } from "@/components/guide/ReadingProgress";
 import { CabinTile } from "@/components/ui/CabinTile";
 import { Reveal } from "@/components/ui/Reveal";
 
-export const dynamicParams = false;
+// Posts can also be written in the admin panel, so new slugs not in the
+// static list below must still render on demand.
 export const revalidate = 3600;
 
 export function generateStaticParams() {
@@ -31,7 +32,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/smoky-mountain-guide/[slug]">): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -48,10 +49,10 @@ export async function generateMetadata({
 export default async function GuidePostPage({
   params,
 }: PageProps<"/smoky-mountain-guide/[slug]">) {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) notFound();
   const headings = extractHeadings(post.body);
-  const related = relatedPosts(post);
+  const related = await relatedPosts(post);
   const stayCabins = cabins.filter((c) => post.cabins?.includes(c.slug));
   const prices = stayCabins.length
     ? await getFromPrices(stayCabins.map((c) => c.webrezId))

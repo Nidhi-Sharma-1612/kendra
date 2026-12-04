@@ -3,11 +3,11 @@ import { site } from "@/data/site";
 import { HeroSearch } from "@/components/booking/HeroSearch";
 
 /** Photos that cross-fade in the hero (4 slides × 6s; see .hero-slide in globals.css). */
-const SLIDES = [
-  { src: "/images/property/01.jpg", alt: "Aerial view of a cabin among red and gold fall trees" },
-  { src: "/images/mountain-laurel/01.jpg", alt: "Mountain Laurel log cabin in fall color" },
-  { src: "/images/property/03.jpg", alt: "The river in fall, gold trees reflected in still water" },
-  { src: "/images/mountain-mint/02.jpg", alt: "Rocking chairs before a stone fireplace" },
+export const DEFAULT_SLIDES = [
+  { image: "/images/property/01.jpg", alt: "Aerial view of a cabin among red and gold fall trees" },
+  { image: "/images/mountain-laurel/01.jpg", alt: "Mountain Laurel log cabin in fall color" },
+  { image: "/images/property/03.jpg", alt: "The river in fall, gold trees reflected in still water" },
+  { image: "/images/mountain-mint/02.jpg", alt: "Rocking chairs before a stone fireplace" },
 ];
 
 // Slide i starts (i*6 - 1.5)s into the shared 24s cycle, so slide 1 is fully visible on load.
@@ -17,7 +17,17 @@ const delay = (i: number) => ({ animationDelay: `${i * 6 - 1.5}s` });
  * Full-bleed hero: the photo slideshow fills the full width and the screen height below the navbar, with the
  * headline on it and the availability search, the page's main action, floating at its bottom.
  */
-export function Hero() {
+export function Hero({
+  heading1 = "A Little Wild.",
+  heading2 = "Wonderfully Secluded.",
+  tagline = "Twelve rustic cabins on a thirty-acre river preserve in the Smokies, designed and built for nature and romance.",
+  slides = DEFAULT_SLIDES,
+}: {
+  heading1?: string;
+  heading2?: string;
+  tagline?: string;
+  slides?: { image: string; alt: string }[];
+}) {
   return (
     // z-10 so the search popovers sit above the sections that follow.
     <section className="relative z-10">
@@ -25,8 +35,8 @@ export function Hero() {
       <div className="relative isolate h-[calc(100svh-4.5rem)] min-h-[38rem]">
         {/* Photos and fades are clipped here, so the search popovers aren't. */}
         <div className="absolute inset-0 overflow-hidden bg-heather-950">
-          {SLIDES.map((s, i) => (
-            <Image key={s.src} src={s.src} alt={s.alt} fill priority={i === 0} sizes="100vw" className="hero-slide object-cover" style={delay(i)} />
+          {slides.map((s, i) => (
+            <Image key={s.image} src={s.image} alt={s.alt} fill priority={i === 0} sizes="100vw" className="hero-slide object-cover" style={delay(i)} />
           ))}
 
           {/* Legibility: deep fade from the bottom-left where the text sits, light vignette at the top */}
@@ -48,12 +58,12 @@ export function Hero() {
           </p>
 
           <h1 className="rise mt-5 max-w-4xl font-display font-medium text-paper" style={{ animationDelay: "80ms" }}>
-            <span className="block text-[2.6rem] leading-[0.95] tracking-[-0.01em] min-[400px]:text-[2.85rem] sm:text-7xl lg:text-[5.75rem]">A Little Wild.</span>
-            <em className="mt-1 block text-[2.6rem] leading-[0.95] tracking-[-0.02em] min-[400px]:text-[2.85rem] text-blossom-300 sm:text-7xl lg:text-[5.75rem]">Wonderfully Secluded.</em>
+            <span className="block text-[2.6rem] leading-[0.95] tracking-[-0.01em] min-[400px]:text-[2.85rem] sm:text-7xl lg:text-[5.75rem]">{heading1}</span>
+            <em className="mt-1 block text-[2.6rem] leading-[0.95] tracking-[-0.02em] min-[400px]:text-[2.85rem] text-blossom-300 sm:text-7xl lg:text-[5.75rem]">{heading2}</em>
           </h1>
 
           <p className="rise mt-5 max-w-md text-base leading-relaxed text-paper/85 sm:text-lg" style={{ animationDelay: "160ms" }}>
-            Twelve rustic cabins on a thirty-acre river preserve in the Smokies, designed and built for nature and romance.
+            {tagline}
           </p>
 
           {/* Search widget: the main action, larger with a soft glow. Popovers open upward to stay on screen. */}

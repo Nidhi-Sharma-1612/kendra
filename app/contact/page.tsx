@@ -13,6 +13,7 @@ import {
 import { site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { getPageSections, img, str } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -27,7 +28,15 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function ContactPage() {
+// Re-render at most hourly: picks up admin-panel edits without fetching on every request.
+export const revalidate = 3600;
+
+export default async function ContactPage() {
+  const sections = await getPageSections("contact");
+  const hero = sections.hero ?? {};
+  const panel = sections.panel ?? {};
+  const helpCard = sections.helpCard ?? {};
+
   return (
     <>
       {/* Header */}
@@ -36,14 +45,13 @@ export default function ContactPage() {
           <Reveal>
             <Eyebrow>Contact</Eyebrow>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-heather-900 sm:text-7xl">
-              We&apos;d love to
-              <em className="block text-blossom-500">hear from you.</em>
+              {str(hero, "title", "We'd love to")}
+              <em className="block text-blossom-500">{str(hero, "accent", "hear from you.")}</em>
             </h1>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Questions about a cabin, a celebration or your reservation? Call,
-              text or email, and a real person will help.
+              {str(hero, "intro", "Questions about a cabin, a celebration or your reservation? Call, text or email, and a real person will help.")}
             </p>
           </Reveal>
         </div>
@@ -147,7 +155,7 @@ export default function ContactPage() {
               {/* Photo fills the spare height beside the form on desktop */}
               <figure className="relative mt-8 hidden min-h-40 flex-1 overflow-hidden rounded-[1.25rem] lg:block">
                 <Image
-                  src="/images/property/01.jpg"
+                  src={img(panel, "image", "/images/property/01.jpg")}
                   alt="Cabin roofs among trees in fall color, with a bright red tree beside them"
                   fill
                   sizes="30vw"
@@ -160,9 +168,11 @@ export default function ContactPage() {
                   className="mt-0.5 size-4 shrink-0 text-blossom-300"
                   aria-hidden
                 />
-                The address marks the start of the private drive. Arrival
-                directions are sent after you book, so please don&apos;t rely on
-                GPS past that point.
+                {str(
+                  panel,
+                  "note",
+                  "The address marks the start of the private drive. Arrival directions are sent after you book, so please don't rely on GPS past that point.",
+                )}
               </p>
             </div>
           </Reveal>
@@ -178,11 +188,11 @@ export default function ContactPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-14 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14">
           <div>
             <h2 className="font-display text-3xl leading-tight font-medium text-heather-900 sm:text-4xl">
-              Most answers are in{" "}
-              <em className="text-blossom-500">Good to know.</em>
+              {str(helpCard, "heading", "Most answers are in")}{" "}
+              <em className="text-blossom-500">{str(helpCard, "accent", "Good to know.")}</em>
             </h2>
             <p className="mt-2 text-ink-600">
-              Check-in times, children, pets, mountain roads and booking terms.
+              {str(helpCard, "body", "Check-in times, children, pets, mountain roads and booking terms.")}
             </p>
           </div>
           <Link

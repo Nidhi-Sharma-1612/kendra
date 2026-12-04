@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AkiaChat } from "@/components/layout/AkiaChat";
 import { site } from "@/data/site";
+import { getPageSections, str } from "@/lib/cms";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -24,14 +25,24 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, images: ["/images/property/01.jpg"] },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const sections = await getPageSections("global");
+  const navbar = sections.navbar ?? {};
+  const footer = sections.footer ?? {};
+
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${figtree.variable} antialiased`}>
       <body className="min-h-full overflow-x-clip">
         <MotionProvider>
-          <Navbar />
+          <Navbar bookLabel={str(navbar, "bookLabel", "Find your cabin")} />
           <main>{children}</main>
-          <Footer />
+          <Footer
+            tagline={str(
+              footer,
+              "tagline",
+              `Twelve rustic cabins on a ${site.acres}-acre river preserve in the Smokies, designed and built for nature and romance.`,
+            )}
+          />
         </MotionProvider>
         <AkiaChat />
       </body>

@@ -1,6 +1,7 @@
 import { cabins } from "@/data/cabins";
 import { getFromPrices } from "@/lib/webrez";
-import { Hero } from "@/components/home/Hero";
+import { getPageSections, objList, str } from "@/lib/cms";
+import { Hero, DEFAULT_SLIDES } from "@/components/home/Hero";
 import { InsideEveryCabin } from "@/components/home/InsideEveryCabin";
 import { CabinsShowcase } from "@/components/home/CabinsShowcase";
 import { MadeForTwo } from "@/components/home/MadeForTwo";
@@ -17,11 +18,24 @@ export const revalidate = 3600;
  * posts) → guest reviews (once there are real ones) → book direct.
  */
 export default async function Home() {
-  const prices = await getFromPrices(cabins.map((c) => c.webrezId));
+  const [prices, sections] = await Promise.all([getFromPrices(cabins.map((c) => c.webrezId)), getPageSections("home")]);
+  const hero = sections.hero ?? {};
+  // The crossfade's CSS animation is built for exactly 4 slides (one 24s cycle, 25% each) — only
+  // use the admin's slides if it's still 4, otherwise keep the default set rather than desync it.
+  const slides = objList(hero, "slides", ["image", "alt"] as const, DEFAULT_SLIDES);
 
   return (
     <>
-      <Hero />
+      <Hero
+        heading1={str(hero, "heading1", "A Little Wild.")}
+        heading2={str(hero, "heading2", "Wonderfully Secluded.")}
+        tagline={str(
+          hero,
+          "tagline",
+          "Twelve rustic cabins on a thirty-acre river preserve in the Smokies, designed and built for nature and romance.",
+        )}
+        slides={slides.length === 4 ? slides : DEFAULT_SLIDES}
+      />
       <InsideEveryCabin />
       <CabinsShowcase cabins={cabins} prices={prices} />
       <MadeForTwo />

@@ -15,6 +15,7 @@ import { policies, site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { PolicyIndex } from "@/components/policies/PolicyIndex";
 import { GROUP_ICONS } from "@/lib/policy-icons";
+import { getPageSections, objList, str, type Section } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Good to Know",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 /** Policy groups, each a list of title + text rows. All values come from data/site.ts. */
-const GROUPS = [
+const DEFAULT_GROUPS = [
   {
     id: "stay",
     eyebrow: "Your stay",
@@ -95,6 +96,9 @@ const GROUPS = [
   },
 ];
 
+// Re-render at most hourly: picks up admin-panel edits without fetching on every request.
+export const revalidate = 3600;
+
 const KEY_FACTS = [
   { icon: UserCheck, value: `${site.minAge}+`, label: "Primary renter" },
   {
@@ -104,8 +108,30 @@ const KEY_FACTS = [
   },
 ];
 
-export default function PoliciesPage() {
+export default async function PoliciesPage() {
   const petCabins = cabins.filter((c) => c.pets);
+  const sections = await getPageSections("policies");
+  const hero = sections.hero ?? {};
+  const helpCard = sections.helpCard ?? {};
+
+  // Each group's `rows` keeps its default text/order unless the admin edit
+  // has exactly as many rows as the default — same length-matched merge
+  // pattern used across this project to avoid a "locked row count" UI.
+  const GROUPS = DEFAULT_GROUPS.map((g) => {
+    const section: Section = sections[g.id] ?? {};
+    const rows = objList(
+      section,
+      "rows",
+      ["title", "body"] as const,
+      g.rows,
+    );
+    return {
+      ...g,
+      eyebrow: str(section, "eyebrow", g.eyebrow),
+      title: str(section, "title", g.title),
+      rows: rows.length === g.rows.length ? rows : g.rows,
+    };
+  });
 
   return (
     <>
@@ -118,14 +144,13 @@ export default function PoliciesPage() {
               know
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-heather-900 sm:text-7xl">
-              Everything you need,
-              <em className="block text-blossom-500">before you arrive.</em>
+              {str(hero, "title", "Everything you need,")}
+              <em className="block text-blossom-500">{str(hero, "accent", "before you arrive.")}</em>
             </h1>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              A few simple things that help every stay go smoothly. Anything
-              else, just ask.
+              {str(hero, "intro", "A few simple things that help every stay go smoothly. Anything else, just ask.")}
             </p>
             <a
               href={site.phoneHref}
@@ -268,10 +293,8 @@ export default function PoliciesPage() {
             <div className="mt-4 flex flex-col gap-6 rounded-[1.75rem] border border-vellum bg-paper-deep/60 p-7 sm:p-9 xl:flex-row xl:items-center xl:justify-between">
               <div>
                 <h2 className="font-display text-3xl leading-tight font-medium text-heather-900 sm:text-4xl">
-                  Still wondering about something?
-                  <em className="block text-blossom-500">
-                    We&apos;re happy to help.
-                  </em>
+                  {str(helpCard, "heading", "Still wondering about something?")}
+                  <em className="block text-blossom-500">{str(helpCard, "accent", "We're happy to help.")}</em>
                 </h2>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">

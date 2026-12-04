@@ -10,7 +10,7 @@ export type GuidePost = {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Seasons" | "For two" | "Hiking";
+  category: string;
   date: string; // YYYY-MM-DD
   image: { src: string; alt: string };
   /** Cabin slugs shown under the post as "Stay where the story happens". */

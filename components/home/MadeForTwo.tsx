@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ArrowRight, Phone, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPageSections, img, objList, str } from "@/lib/cms";
 
 /** Occasions as a plain list (not chips), each with one line about how we help. */
-const OCCASIONS = [
+const DEFAULT_OCCASIONS = [
   { title: "Honeymoons", body: "Start married life by your own fire." },
   { title: "Anniversaries", body: "A quiet night to celebrate the years." },
   { title: "Elopements", body: "Stay five nights and add a private ceremony." },
@@ -21,7 +22,11 @@ const OCCASIONS = [
  * frame) stretched to the text column's height; text with the occasions as a plain list, the
  * elopement special and a CTA to Specials. (No in-cabin extras: the owner has no staff for them.)
  */
-export function MadeForTwo() {
+export async function MadeForTwo() {
+  const sections = await getPageSections("home");
+  const section = sections.madeForTwo ?? {};
+  const occasions = objList(section, "occasions", ["title", "body"] as const, DEFAULT_OCCASIONS);
+
   return (
     <section className="paper relative overflow-hidden bg-heather-900 text-paper">
       {/* Soft rose glow for depth */}
@@ -33,7 +38,7 @@ export function MadeForTwo() {
         <Reveal className="h-full">
           <figure className="group relative isolate aspect-[4/3] h-full overflow-hidden rounded-[1.75rem] bg-heather-950 lg:aspect-auto">
             <Image
-              src="/images/pine-needle/02.jpg"
+              src={img(section, "image", "/images/pine-needle/02.jpg")}
               alt="A king bed facing a stone fireplace, with a heart-shaped jacuzzi beside it and tall windows onto the forest"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -42,7 +47,7 @@ export function MadeForTwo() {
             />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(42_32_48/0.6),transparent_40%)]" aria-hidden />
             <figcaption className="absolute bottom-4 left-4 rounded-full border border-paper/20 bg-heather-950/50 px-4 py-1.5 font-display text-base italic backdrop-blur-md">
-              Pine Needle · bed, fire &amp; jacuzzi for two
+              {str(section, "caption", "Pine Needle · bed, fire & jacuzzi for two")}
             </figcaption>
           </figure>
         </Reveal>
@@ -54,18 +59,18 @@ export function MadeForTwo() {
               <span className="h-px w-8 bg-blossom-300/60" aria-hidden /> Celebrations
             </p>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium sm:text-6xl lg:text-[3.1rem] xl:text-[3.5rem]">
-              Honeymoons, anniversaries,
-              <em className="block text-balance text-blossom-300">and no particular reason.</em>
+              {str(section, "title", "Honeymoons, anniversaries,")}
+              <em className="block text-balance text-blossom-300">{str(section, "accent", "and no particular reason.")}</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/75">
-              Whatever you&apos;re celebrating, there&apos;s a cabin in the woods with room for just the two of you.
+              {str(section, "intro", "Whatever you're celebrating, there's a cabin in the woods with room for just the two of you.")}
             </p>
           </Reveal>
 
           {/* Occasions: a plain two-column list, not buttons */}
           <Reveal delay={0.1}>
             <dl className="mt-9 grid gap-x-8 gap-y-5 border-t border-paper/15 pt-7 sm:grid-cols-2">
-              {OCCASIONS.map((o) => (
+              {occasions.map((o) => (
                 <div key={o.title}>
                   <dt className="font-display text-2xl leading-tight">{o.title}</dt>
                   <dd className="mt-1 text-sm leading-relaxed text-paper/65">{o.body}</dd>
@@ -76,7 +81,12 @@ export function MadeForTwo() {
             <p className="mt-7 flex items-start gap-2.5 border-t border-paper/15 pt-6 text-sm leading-relaxed text-paper/80">
               <Sparkles className="mt-0.5 size-4 shrink-0 text-blossom-300" aria-hidden />
               <span>
-                <span className="font-semibold text-paper">Elope in the Smokies:</span> stay five nights or more and add a private ceremony in the log chapel at Creekwalk Inn at Whisperwood Farm ($599).
+                <span className="font-semibold text-paper">{str(section, "noteLabel", "Elope in the Smokies:")}</span>{" "}
+                {str(
+                  section,
+                  "note",
+                  "stay five nights or more and add a private ceremony in the log chapel at Creekwalk Inn at Whisperwood Farm ($599).",
+                )}
               </span>
             </p>
 
@@ -85,7 +95,7 @@ export function MadeForTwo() {
                 href="/specials"
                 className="group inline-flex items-center gap-3 rounded-full bg-paper py-2 pr-2 pl-7 font-semibold text-heather-900 transition hover:bg-blossom-100"
               >
-                See our specials
+                {str(section, "ctaLabel", "See our specials")}
                 <span className="grid size-10 place-items-center rounded-full bg-heather-900 text-paper transition-transform group-hover:translate-x-0.5">
                   <ArrowRight className="size-4" aria-hidden />
                 </span>

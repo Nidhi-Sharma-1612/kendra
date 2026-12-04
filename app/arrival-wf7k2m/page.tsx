@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Camera, Clock, KeyRound, MapPin, MessageSquare, Phone, TriangleAlert } from "lucide-react";
 import { site } from "@/data/site";
-import { checkIn, gpsLandmark, houseNotes, steps } from "@/data/arrival";
+import { checkIn as DEFAULT_CHECK_IN, gpsLandmark as DEFAULT_GPS_LANDMARK, houseNotes as DEFAULT_HOUSE_NOTES, steps as DEFAULT_STEPS } from "@/data/arrival";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPageSections, objList, str } from "@/lib/cms";
+
+// Icons/warn styling are fixed by position; everything else (text, photo) is
+// editable, including adding/removing steps in the admin panel.
+const WARN_BY_POSITION = DEFAULT_STEPS.map((s) => Boolean(s.warn));
+const STEP_FIELDS = ["title", "body", "look", "photo"] as const;
+const FALLBACK_STEPS = DEFAULT_STEPS.map((s) => ({ title: s.title, body: s.body, look: s.look ?? "", photo: s.photo ?? "" }));
+const NOTE_FIELDS = ["title", "body"] as const;
 
 /**
  * Private arrival guide for confirmed guests. Not linked anywhere, not in the sitemap, and noindex.
@@ -23,8 +31,27 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
   );
 }
 
-export default function ArrivalGuidePage() {
+// Re-render at most hourly: picks up admin-panel edits without fetching on every request.
+export const revalidate = 3600;
+
+export default async function ArrivalGuidePage() {
   const address = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.zip}`;
+  const sections = await getPageSections("arrival");
+  const gpsSection = sections.gps ?? {};
+  const gpsLandmark = str(gpsSection, "landmark", DEFAULT_GPS_LANDMARK);
+
+  const stepItems = objList(sections.steps ?? {}, "items", STEP_FIELDS, FALLBACK_STEPS);
+  const stepsMatchDefault = stepItems.length === WARN_BY_POSITION.length;
+  const steps = stepItems.map((s, i) => ({
+    title: s.title,
+    body: s.body,
+    look: s.look || undefined,
+    photo: s.photo || undefined,
+    warn: stepsMatchDefault && WARN_BY_POSITION[i],
+  }));
+
+  const checkIn = objList(sections.checkIn ?? {}, "items", NOTE_FIELDS, DEFAULT_CHECK_IN);
+  const houseNotes = objList(sections.houseNotes ?? {}, "items", NOTE_FIELDS, DEFAULT_HOUSE_NOTES);
 
   return (
     <>

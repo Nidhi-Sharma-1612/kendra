@@ -25,7 +25,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 }
 
 /** Footer: brand, site links and contact, over a faint botanical drawing. */
-export function Footer() {
+export function Footer({ tagline = `Twelve rustic cabins on a ${site.acres}-acre river preserve in the Smokies, designed and built for nature and romance.` }: { tagline?: string }) {
   return (
     <footer className="paper relative overflow-hidden bg-heather-950 text-paper">
       {/* Field-guide touch: a large, faint line drawing behind the columns */}
@@ -35,9 +35,7 @@ export function Footer() {
         <div className="grid gap-10 py-16 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Logo light />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
-              Twelve rustic cabins on a {site.acres}-acre river preserve in the Smokies, designed and built for nature and romance.
-            </p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">{tagline}</p>
           </div>
 
           <div>

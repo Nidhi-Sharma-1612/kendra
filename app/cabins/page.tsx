@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { site } from "@/data/site";
+import { getPageSections, img, str } from "@/lib/cms";
 import { addDays, differenceInCalendarDays, format, parseISO } from "date-fns";
 import { cabins } from "@/data/cabins";
 import { checkStay, getFromPrices, type StayCheck } from "@/lib/webrez";
@@ -129,7 +130,9 @@ export default async function CabinsPage({
   searchParams,
 }: PageProps<"/cabins">) {
   const search = parseSearch(await searchParams);
-  const prices = await getFromPrices(cabins.map((c) => c.webrezId));
+  const [prices, sections] = await Promise.all([getFromPrices(cabins.map((c) => c.webrezId)), getPageSections("cabins")]);
+  const hero = sections.hero ?? {};
+  const helpCard = sections.helpCard ?? {};
 
   // With dates: only the cabins that fit the party and are free every night, cheapest first.
   let items: GridItem[] = cabins.map((c) => ({
@@ -166,7 +169,7 @@ export default async function CabinsPage({
         <div className="relative isolate">
           <div className="absolute inset-0 -z-10 overflow-hidden bg-heather-950">
             <Image
-              src="/images/property/14.jpg"
+              src={img(hero, "image", "/images/property/14.jpg")}
               alt="Aerial view of the forest on the mountain in fall color"
               fill
               priority
@@ -185,11 +188,10 @@ export default async function CabinsPage({
               cabins · {cabins.length} hideaways
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium sm:text-7xl">
-              Find your <em className="text-blossom-300">hideaway.</em>
+              {str(hero, "title", "Find your")} <em className="text-blossom-300">{str(hero, "accent", "hideaway.")}</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/80">
-              Eleven studios for two and one family cabin, spread across{" "}
-              {site.acres} wooded acres. Pick your dates to see live prices.
+              {str(hero, "intro", `Eleven studios for two and one family cabin, spread across ${site.acres} wooded acres. Pick your dates to see live prices.`)}
             </p>
             <div
               id="search"
@@ -352,13 +354,15 @@ export default async function CabinsPage({
           />
           <div className="relative">
             <h2 className="font-display text-3xl leading-tight font-medium sm:text-4xl">
-              Can&apos;t decide?{" "}
-              <em className="text-blossom-300">We&apos;ll help you choose.</em>
+              {str(helpCard, "heading", "Can't decide?")}{" "}
+              <em className="text-blossom-300">{str(helpCard, "accent", "We'll help you choose.")}</em>
             </h2>
             <p className="mt-2 max-w-xl text-paper/75">
-              The studios share the same cozy layout, so it comes down to the
-              setting. Tell us what you&apos;re after and we&apos;ll suggest a
-              cabin.
+              {str(
+                helpCard,
+                "body",
+                "The studios share the same cozy layout, so it comes down to the setting. Tell us what you're after and we'll suggest a cabin.",
+              )}
             </p>
           </div>
           <div className="relative flex shrink-0 flex-wrap gap-3">

@@ -3,12 +3,16 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPageSections, img, str } from "@/lib/cms";
 
 /**
  * Closing "Book direct" panel: echoes the hero (photo, heather fade, paper heading with a rose
- * italic accent), with the reasons to book direct and a link to all cabins.
+ * italic accent), with the reasons to book direct and a link to all cabins. Shared across every
+ * page that uses it, so its copy lives on the Global page in the admin panel.
  */
-export function BookDirect() {
+export async function BookDirect() {
+  const sections = await getPageSections("global");
+  const section = sections.bookDirect ?? {};
   const perks = [
     "No booking-site fees",
     "Live rates & availability",
@@ -27,7 +31,7 @@ export function BookDirect() {
         <div className="group relative isolate">
           <div className="absolute inset-0 -z-10 overflow-hidden bg-heather-950">
             <Image
-              src="/images/golden-glow/02.jpg"
+              src={img(section, "image", "/images/golden-glow/02.jpg")}
               alt="Firelight in a stacked-stone fireplace, with the hot tub glowing beyond the glass doors"
               fill
               sizes="100vw"
@@ -42,8 +46,8 @@ export function BookDirect() {
               <span className="h-px w-8 bg-blossom-300/60" aria-hidden /> Book direct
             </p>
             <h2 className="mt-5 max-w-2xl font-display text-5xl leading-[1.02] font-medium text-balance sm:text-6xl">
-              Your cabin is waiting
-              <em className="block text-blossom-300">on the mountain.</em>
+              {str(section, "title", "Your cabin is waiting")}
+              <em className="block text-blossom-300">{str(section, "accent", "on the mountain.")}</em>
             </h2>
 
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-paper/85">

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Footprints, Signpost, Trees } from "lucide-react";
+import { ArrowRight, Footprints, Signpost, Trees, type LucideIcon } from "lucide-react";
 import { site } from "@/data/site";
 import { cabins } from "@/data/cabins";
 import { Reveal } from "@/components/ui/Reveal";
 import { Botanical } from "@/components/ui/Botanical";
 import { BookDirect } from "@/components/home/BookDirect";
+import { getPageSections, img, objList, str } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "The Preserve",
@@ -19,19 +20,21 @@ const STATS = [
   { value: `${cabins.length}`, label: "Cabins, spread apart" },
 ];
 
-const FEATURES = [
-  { icon: Trees, title: "Hardwood forest", body: "Tall hardwoods and pines that turn gold, red and copper every October." },
-  { icon: Signpost, title: "Hand-carved signs", body: "Each cabin sits on its own lane, marked with a sign carved with its wildflower." },
-  { icon: Footprints, title: "Room to wander", body: "No neighbors on your deck. Just birdsong, the river and the trees." },
+// Icons are fixed by position; only the title/body text is editable.
+const FEATURE_ICONS: LucideIcon[] = [Trees, Signpost, Footprints];
+const DEFAULT_FEATURES = [
+  { title: "Hardwood forest", body: "Tall hardwoods and pines that turn gold, red and copper every October." },
+  { title: "Hand-carved signs", body: "Each cabin sits on its own lane, marked with a sign carved with its wildflower." },
+  { title: "Room to wander", body: "No neighbors on your deck. Just birdsong, the river and the trees." },
 ];
 
-/** River Path gallery: first photo is the large tile. */
-const RIVER = [
-  { src: "/images/property/15.jpg", alt: "Clear water running over smooth river rocks below fall-colored hills", caption: "The river bend" },
-  { src: "/images/property/02.jpg", alt: "A still pool reflecting gold and orange trees", caption: "The swimming hole" },
-  { src: "/images/property/12.jpg", alt: "A leaf-covered trail through sunlit woods", caption: "The trail down" },
-  { src: "/images/property/06.jpg", alt: "The riverbank framed by trees in fall color", caption: "Riverbank in October" },
-  { src: "/images/property/03.jpg", alt: "Boulders in a calm stretch of river under a blue sky", caption: "Rocks for sitting" },
+/** River Path gallery: first photo is the large tile; layout is fixed, only image/caption are editable. */
+const DEFAULT_RIVER = [
+  { image: "/images/property/15.jpg", caption: "The river bend" },
+  { image: "/images/property/02.jpg", caption: "The swimming hole" },
+  { image: "/images/property/12.jpg", caption: "The trail down" },
+  { image: "/images/property/06.jpg", caption: "Riverbank in October" },
+  { image: "/images/property/03.jpg", caption: "Rocks for sitting" },
 ];
 
 function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -42,13 +45,29 @@ function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?:
   );
 }
 
-export default function PropertyPage() {
+// Re-render at most hourly: picks up admin-panel edits without fetching on every request.
+export const revalidate = 3600;
+
+export default async function PropertyPage() {
+  const sections = await getPageSections("the-property");
+  const hero = sections.hero ?? {};
+  const land = sections.land ?? {};
+  const riverPath = sections.riverPath ?? {};
+  const fieldGuide = sections.fieldGuide ?? {};
+
+  const features = objList(land, "features", ["title", "body"] as const, DEFAULT_FEATURES).map((f, i) => ({
+    ...f,
+    icon: FEATURE_ICONS[i % FEATURE_ICONS.length],
+  }));
+  const riverItemsRaw = objList(riverPath, "items", ["image", "caption"] as const, DEFAULT_RIVER);
+  const river = riverItemsRaw.length === DEFAULT_RIVER.length ? riverItemsRaw : DEFAULT_RIVER;
+
   return (
     <>
       {/* Hero: full-bleed aerial, heading bottom-left, key numbers on a frosted strip */}
       <section className="relative isolate flex min-h-[78svh] items-end">
         <div className="absolute inset-0 -z-10 overflow-hidden bg-heather-950">
-          <Image src="/images/property/04.jpg" alt="Aerial view of the river curving through forest in fall color" fill priority sizes="100vw" className="object-cover" />
+          <Image src={img(hero, "image", "/images/property/04.jpg")} alt="Aerial view of the river curving through forest in fall color" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-heather-950/35" aria-hidden />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(42_32_48/0.85),transparent_65%)]" aria-hidden />
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(42_32_48/0.55),transparent_60%)]" aria-hidden />
@@ -61,11 +80,11 @@ export default function PropertyPage() {
                 The preserve<span className="hidden sm:inline"> · {site.place}</span>
               </Eyebrow>
               <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-balance sm:text-7xl">
-                Thirty acres of woods,
-                <em className="block text-blossom-300">and a river of your own.</em>
+                {str(hero, "title", "Thirty acres of woods,")}
+                <em className="block text-blossom-300">{str(hero, "accent", "and a river of your own.")}</em>
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80">
-                A private mountainside in the Smokies, kept wild for our guests. Twelve cabins, one trail, and a quiet bend in the river.
+                {str(hero, "intro", "A private mountainside in the Smokies, kept wild for our guests. Twelve cabins, one trail, and a quiet bend in the river.")}
               </p>
             </div>
 
@@ -90,17 +109,21 @@ export default function PropertyPage() {
           <Reveal>
             <Eyebrow>The land</Eyebrow>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-heather-900 sm:text-6xl lg:text-[3.3rem] xl:text-[3.6rem]">
-              Twelve cabins,
-              <em className="block text-blossom-500">scattered through the trees.</em>
+              {str(land, "title", "Twelve cabins,")}
+              <em className="block text-blossom-500">{str(land, "accent", "scattered through the trees.")}</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-600">
-              The cabins sit apart along gravel lanes on the mountainside. Between them is nothing but forest and, in season, the wildflowers they&apos;re named for.
+              {str(
+                land,
+                "intro",
+                "The cabins sit apart along gravel lanes on the mountainside. Between them is nothing but forest and, in season, the wildflowers they're named for.",
+              )}
             </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <ul className="mt-10 divide-y divide-vellum border-y border-vellum">
-              {FEATURES.map(({ icon: Icon, title, body }) => (
+              {features.map(({ icon: Icon, title, body }) => (
                 <li key={title} className="flex items-start gap-4 py-5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blossom-100 text-blossom-500">
                     <Icon className="size-[1.1rem]" aria-hidden />
@@ -118,7 +141,7 @@ export default function PropertyPage() {
         <Reveal delay={0.1} className="grid grid-cols-[1.25fr_1fr] gap-4">
           <figure className="group relative isolate row-span-2 overflow-hidden rounded-[1.75rem] bg-heather-950">
             <Image
-              src="/images/property/01.jpg"
+              src={img(land, "photo1", "/images/property/01.jpg")}
               alt="Cabin roofs among trees in fall color, with a bright red tree beside them"
               fill
               sizes="(min-width: 1024px) 26vw, 55vw"
@@ -130,10 +153,10 @@ export default function PropertyPage() {
             </figcaption>
           </figure>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-heather-950">
-            <Image src="/images/property/08.jpg" alt="Looking up at tall trees in red and gold" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+            <Image src={img(land, "photo2", "/images/property/08.jpg")} alt="Looking up at tall trees in red and gold" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-heather-950">
-            <Image src="/images/property/13.jpg" alt="A narrow trail through autumn woods" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+            <Image src={img(land, "photo3", "/images/property/13.jpg")} alt="A narrow trail through autumn woods" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
           </div>
         </Reveal>
       </section>
@@ -146,28 +169,32 @@ export default function PropertyPage() {
             <Reveal>
               <Eyebrow dark>The River Path</Eyebrow>
               <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-balance sm:text-6xl">
-                From your deck
-                <em className="block text-blossom-300">down to the water.</em>
+                {str(riverPath, "title", "From your deck")}
+                <em className="block text-blossom-300">{str(riverPath, "accent", "down to the water.")}</em>
               </h2>
             </Reveal>
             <Reveal delay={0.1} className="lg:pb-2">
               <p className="max-w-md text-lg leading-relaxed text-paper/75">
-                Pack a picnic and follow the trail through the woods. At the bottom, the river bends around a deep, quiet pool: perfect for a summer swim, a fishing line, or sitting on the rocks.
+                {str(
+                  riverPath,
+                  "intro",
+                  "Pack a picnic and follow the trail through the woods. At the bottom, the river bends around a deep, quiet pool: perfect for a summer swim, a fishing line, or sitting on the rocks.",
+                )}
               </p>
             </Reveal>
           </div>
 
           <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
-            {RIVER.map((p, i) => (
+            {river.map((p, i) => (
               <Reveal
-                key={p.src}
+                key={p.image}
                 delay={(i % 3) * 0.06}
                 className={i === 0 ? "col-span-2 lg:row-span-2" : ""}
               >
                 <figure className={`group relative isolate h-full overflow-hidden rounded-[1.75rem] bg-heather-950 ${i === 0 ? "aspect-[4/3] lg:aspect-auto" : "aspect-[4/3]"}`}>
                   <Image
-                    src={p.src}
-                    alt={p.alt}
+                    src={p.image}
+                    alt={p.caption}
                     fill
                     sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                     className="-z-10 object-cover transition duration-[1.6s] ease-out group-hover:scale-[1.05]"
@@ -189,13 +216,17 @@ export default function PropertyPage() {
           <Reveal>
             <Eyebrow>A field guide to the names</Eyebrow>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-balance text-heather-900 sm:text-6xl">
-              The stories
-              <em className="block text-blossom-500">behind the names.</em>
+              {str(fieldGuide, "title", "The stories")}
+              <em className="block text-blossom-500">{str(fieldGuide, "accent", "behind the names.")}</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Each name is inspired by the flowers, forests and natural beauty of the Smokies: silverbells in April, laurel in May, white pines all year.
+              {str(
+                fieldGuide,
+                "intro",
+                "Each name is inspired by the flowers, forests and natural beauty of the Smokies: silverbells in April, laurel in May, white pines all year.",
+              )}
             </p>
           </Reveal>
         </div>

@@ -7,7 +7,21 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BookDirect } from "@/components/home/BookDirect";
 
 /** Renders the reviews page from a given list; the route passes data/reviews.ts. */
-export function ReviewsView({ reviews, cabinSlug }: { reviews: GuestReview[]; cabinSlug?: string }) {
+export function ReviewsView({
+  reviews,
+  cabinSlug,
+  heroTitle = "In our guests'",
+  heroAccent = "own words.",
+  emptyHeading = "Guest reviews are on their way",
+  emptyBody = "Stayed with us? We'd love to hear how it went.",
+}: {
+  reviews: GuestReview[];
+  cabinSlug?: string;
+  heroTitle?: string;
+  heroAccent?: string;
+  emptyHeading?: string;
+  emptyBody?: string;
+}) {
   const reviewed = cabins.filter((c) => reviews.some((r) => r.cabinSlug === c.slug));
   const active = cabinSlug && reviewed.some((c) => c.slug === cabinSlug) ? cabinSlug : undefined;
   const shown = active ? reviews.filter((r) => r.cabinSlug === active) : reviews;
@@ -23,8 +37,8 @@ export function ReviewsView({ reviews, cabinSlug }: { reviews: GuestReview[]; ca
               <span className="h-px w-8 bg-sage-500/60" aria-hidden /> Guest reviews
             </p>
             <h1 className="mt-5 font-display text-5xl leading-[1] font-medium text-heather-900 sm:text-7xl">
-              In our guests&apos;
-              <em className="block text-blossom-500">own words.</em>
+              {heroTitle}
+              <em className="block text-blossom-500">{heroAccent}</em>
             </h1>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
@@ -80,8 +94,8 @@ export function ReviewsView({ reviews, cabinSlug }: { reviews: GuestReview[]; ca
           </ul>
         ) : (
           <div className="mx-auto max-w-lg rounded-[1.75rem] border border-dashed border-vellum px-6 py-14 text-center">
-            <p className="font-display text-3xl text-heather-900">Guest reviews are on their way</p>
-            <p className="mt-2 text-ink-600">Stayed with us? We&apos;d love to hear how it went.</p>
+            <p className="font-display text-3xl text-heather-900">{emptyHeading}</p>
+            <p className="mt-2 text-ink-600">{emptyBody}</p>
             <Link href="/contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-heather-900 px-5 py-3 text-sm font-semibold text-paper hover:bg-heather-700">
               <MessageSquare className="size-4" aria-hidden /> Tell us about your stay
             </Link>

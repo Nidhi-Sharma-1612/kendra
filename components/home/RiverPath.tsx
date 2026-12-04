@@ -1,38 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Footprints, Trees, Waves } from "lucide-react";
+import { ArrowRight, Footprints, Trees, Waves, type LucideIcon } from "lucide-react";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPageSections, objList, str } from "@/lib/cms";
 
-const STEPS = [
-  {
-    icon: Footprints,
-    title: "Leave from your cabin",
-    body: "Hand-carved signs mark the way.",
-    src: "/images/mountain-laurel/12.jpg",
-    alt: "A hand-carved Mountain Laurel sign beside a gravel trail in the woods",
-  },
-  {
-    icon: Trees,
-    title: `Through ${site.acres} acres of hardwoods`,
-    body: "Gold and copper every October.",
-    src: "/images/property/08.jpg",
-    alt: "Tall hardwood trees in red and gold fall color",
-  },
-  {
-    icon: Waves,
-    title: "Swim at the river bend",
-    body: "A deep, quiet pool all to yourselves.",
-    src: "/images/property/06.jpg",
-    alt: "A quiet bend in the river with gold fall trees along the bank",
-  },
+// Icons are fixed by position; title, body and the photo are editable.
+const STEP_ICONS: LucideIcon[] = [Footprints, Trees, Waves];
+const STEP_ALTS = [
+  "A hand-carved Mountain Laurel sign beside a gravel trail in the woods",
+  "Tall hardwood trees in red and gold fall color",
+  "A quiet bend in the river with gold fall trees along the bank",
+];
+const DEFAULT_STEPS = [
+  { title: "Leave from your cabin", body: "Hand-carved signs mark the way.", image: "/images/mountain-laurel/12.jpg" },
+  { title: `Through ${site.acres} acres of hardwoods`, body: "Gold and copper every October.", image: "/images/property/08.jpg" },
+  { title: "Swim at the river bend", body: "A deep, quiet pool all to yourselves.", image: "/images/property/06.jpg" },
 ];
 
 /**
  * "The River Path": the walk from cabin to river as a visual journey. Three photo tiles, one per
  * stage, joined on desktop by a dotted trail line with numbered markers.
  */
-export function RiverPath() {
+export async function RiverPath() {
+  const sections = await getPageSections("home");
+  const header = sections.riverPath ?? {};
+  const stepItems = objList(header, "steps", ["title", "body", "image"] as const, DEFAULT_STEPS);
+  const steps = (stepItems.length === STEP_ICONS.length ? stepItems : DEFAULT_STEPS).map((s, i) => ({
+    ...s,
+    icon: STEP_ICONS[i],
+    alt: STEP_ALTS[i],
+  }));
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-24 sm:px-10 lg:px-14 lg:py-32">
       {/* Header */}
@@ -42,13 +41,17 @@ export function RiverPath() {
             <span className="h-px w-8 bg-sage-500/60" aria-hidden /> The River Path
           </p>
           <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-balance text-heather-900 sm:text-6xl">
-            A trail through the woods,
-            <em className="block text-blossom-500">down to the water.</em>
+            {str(header, "title", "A trail through the woods,")}
+            <em className="block text-blossom-500">{str(header, "accent", "down to the water.")}</em>
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="lg:pb-2">
           <p className="max-w-md text-lg leading-relaxed text-ink-600">
-            A private trail winds from the cabins to a bend in the river: {site.riverFrontageFt} ft of riverbank, a swimming hole, and nobody else.
+            {str(
+              header,
+              "intro",
+              `A private trail winds from the cabins to a bend in the river: ${site.riverFrontageFt} ft of riverbank, a swimming hole, and nobody else.`,
+            )}
           </p>
           <Link
             href="/the-property"
@@ -66,7 +69,7 @@ export function RiverPath() {
       <div className="relative mt-16 hidden lg:block" aria-hidden>
         <div className="absolute top-1/2 right-[16.66%] left-[16.66%] border-t-2 border-dashed border-sage-500/40" />
         <div className="relative grid grid-cols-3">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <span key={s.title} className="mx-auto grid size-11 place-items-center rounded-full border border-sage-500/40 bg-paper font-display text-lg text-heather-900">
               0{i + 1}
             </span>
@@ -76,7 +79,7 @@ export function RiverPath() {
 
       {/* Journey tiles */}
       <ol className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-8">
-        {STEPS.map(({ icon: Icon, title, body, src, alt }, i) => (
+        {steps.map(({ icon: Icon, title, body, image: src, alt }, i) => (
           <Reveal key={title} delay={i * 0.1} className={i === 1 ? "sm:mt-10" : ""}>
             <li className="group relative isolate aspect-[4/3] overflow-hidden sm:aspect-[3/4] rounded-[1.75rem] bg-heather-950">
               <Image

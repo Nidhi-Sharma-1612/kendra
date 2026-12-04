@@ -10,9 +10,9 @@ import { Reveal } from "@/components/ui/Reveal";
  * "Book direct" panel that follows. Left: heading and drive times on paper. Right: a portrait
  * photo tile of the ridges seen from the property.
  */
-export function Explore() {
+export async function Explore() {
   const places = nearbyByDistance();
-  const posts = allPosts().slice(0, 3);
+  const posts = (await allPosts()).slice(0, 3);
 
   return (
     <section id="explore" className="scroll-mt-20 bg-paper-deep/60">

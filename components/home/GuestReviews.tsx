@@ -3,13 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { reviews, reviewStats } from "@/data/reviews";
 import { ReviewCard, Stars } from "@/components/reviews/ReviewCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPageSections, str } from "@/lib/cms";
 
 /**
  * Homepage guest reviews. Renders nothing until data/reviews.ts holds at least three real reviews,
  * so the section appears on its own once Kendra's reviews are added.
  */
-export function GuestReviews() {
+export async function GuestReviews() {
   if (reviews.length < 3) return null;
+  const sections = await getPageSections("home");
+  const header = sections.guestReviews ?? {};
   const { average, total } = reviewStats();
   const featured = [...reviews].sort((a, b) => b.stars - a.stars).slice(0, 3);
 
@@ -21,8 +24,8 @@ export function GuestReviews() {
             <span className="h-px w-8 bg-sage-500/60" aria-hidden /> Guest reviews
           </p>
           <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-heather-900 sm:text-6xl">
-            In our guests&apos;
-            <em className="block text-blossom-500">own words.</em>
+            {str(header, "title", "In our guests'")}
+            <em className="block text-blossom-500">{str(header, "accent", "own words.")}</em>
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="lg:pb-2">

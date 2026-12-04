@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { type Cabin } from "@/data/cabins";
 import { Reveal } from "@/components/ui/Reveal";
 import { CabinTile } from "@/components/ui/CabinTile";
+import { getPageSections, str } from "@/lib/cms";
 
 /** The six cabins previewed on the homepage: a mix of studios, the two-bedroom and a pet-friendly cabin. */
 const FEATURED = ["silver-bell", "forget-me-not", "mountain-laurel", "pine-needle", "golden-glow", "sweetbriar"];
@@ -11,8 +12,10 @@ const FEATURED = ["silver-bell", "forget-me-not", "mountain-laurel", "pine-needl
  * Homepage cabins preview, in the same language as the hero and "Inside every cabin": heading left /
  * intro right on the shared left edge, six featured cabin tiles, and a link to the full list.
  */
-export function CabinsShowcase({ cabins, prices }: { cabins: Cabin[]; prices: Record<number, number> }) {
+export async function CabinsShowcase({ cabins, prices }: { cabins: Cabin[]; prices: Record<number, number> }) {
   const shown = FEATURED.map((slug) => cabins.find((c) => c.slug === slug)).filter((c): c is Cabin => !!c);
+  const sections = await getPageSections("home");
+  const header = sections.cabinsShowcase ?? {};
 
   return (
     <section className="bg-paper-deep/60">
@@ -24,13 +27,17 @@ export function CabinsShowcase({ cabins, prices }: { cabins: Cabin[]; prices: Re
               <span className="h-px w-8 bg-sage-500/60" aria-hidden /> The cabins
             </p>
             <h2 className="mt-5 font-display text-5xl leading-[1.02] font-medium text-heather-900 sm:text-6xl">
-              Rustic and romantic,
-              <em className="block text-blossom-500">tucked into the trees.</em>
+              {str(header, "title", "Rustic and romantic,")}
+              <em className="block text-blossom-500">{str(header, "accent", "tucked into the trees.")}</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:pb-2">
             <p className="max-w-md text-lg leading-relaxed text-ink-600">
-              Twelve rustic mountain hideaways, each with its own name inspired by the flowers, forests, and natural beauty of the Smokies.
+              {str(
+                header,
+                "intro",
+                "Twelve rustic mountain hideaways, each with its own name inspired by the flowers, forests, and natural beauty of the Smokies.",
+              )}
             </p>
           </Reveal>
         </div>
