@@ -55,7 +55,7 @@ async function fetchWindow(startISO: string): Promise<Feed | null> {
   try {
     const res = await fetch(`${FEED}?${params}`, {
       headers: { Accept: "application/json", "User-Agent": "AGatlinburgCabin-Website" },
-      next: { revalidate: 3600 },
+      next: { revalidate: 3600, tags: ["webrez"] },
     });
     if (!res.ok) return null;
     return (await res.json()) as Feed;
