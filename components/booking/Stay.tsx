@@ -85,6 +85,12 @@ export function StayProvider({ slug, name, sleeps, petsAllowed, initialCheckin, 
     ensureMonth(new Date());
   }, [ensureMonth]);
 
+  // Also load the months of the chosen stay (e.g. dates carried over from search), not only this month.
+  useEffect(() => {
+    if (checkin) ensureMonth(parseISO(checkin));
+    if (checkout) ensureMonth(addDays(parseISO(checkout), -1));
+  }, [checkin, checkout, ensureMonth]);
+
   const value = useMemo<Stay>(() => {
     let total: number | null = null;
     let nightCount = 0;

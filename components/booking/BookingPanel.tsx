@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CalendarDays, ChevronDown, Minus, PawPrint, Plus, ShieldCheck, Users, X } from "lucide-react";
+import { ArrowUpRight, CalendarDays, ChevronDown, Loader2, Minus, PawPrint, Plus, ShieldCheck, Users, X } from "lucide-react";
 import { bookingUrl } from "@/lib/booking";
 import { site } from "@/data/site";
 
@@ -109,7 +109,9 @@ const guestLabel = (guests: number, dogs: number) => `${guests} guest${guests > 
 
 /** Dates + guests fields, live total and the hand-off to WebRezPro. `inline` shows the calendar in place (mobile sheet). */
 function BookingForm({ inline = false }: { inline?: boolean }) {
-  const { name, checkin, checkout, total, nightCount, live, guests, dogs } = useStay();
+  const { name, checkin, checkout, total, nightCount, live, loading, guests, dogs } = useStay();
+  // WebRez can take ~20s for a month we haven't fetched recently: say so instead of "On next step".
+  const checking = total == null && loading;
   const [panel, setPanel] = useState<Panel>(inline ? "dates" : null);
   const close = () => setPanel(null);
   const ready = Boolean(checkin && checkout);
@@ -176,7 +178,17 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
               {nightCount} night{nightCount === 1 ? "" : "s"}
               {total != null && live && nightCount > 0 && <> · avg {money(Math.round(total / nightCount))}</>}
             </dt>
-            <dd>{total != null && live ? money(total) : "On next step"}</dd>
+            <dd>
+              {total != null && live ? (
+                money(total)
+              ) : checking ? (
+                <span className="inline-flex items-center gap-1.5 text-heather-700">
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden /> Checking live rates…
+                </span>
+              ) : (
+                "On next step"
+              )}
+            </dd>
           </div>
           {dogs > 0 && (
             <div className="flex justify-between text-ink-600">
@@ -186,7 +198,7 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
           )}
           <div className="flex justify-between border-t border-dashed border-vellum pt-3 font-semibold text-heather-900">
             <dt>Before taxes &amp; fees</dt>
-            <dd className="font-display text-2xl leading-none">{total != null && live ? money(total + DOG_FEE * dogs) : "-"}</dd>
+            <dd className="font-display text-2xl leading-none" aria-live="polite">{total != null && live ? money(total + DOG_FEE * dogs) : checking ? "…" : "-"}</dd>
           </div>
         </dl>
       )}
@@ -253,7 +265,7 @@ function PriceHeading({ fromPrice }: { fromPrice?: number }) {
 
 /** Sticky booking card (desktop) + bottom bar and full-screen sheet (mobile). Same layout as Vacay's. */
 export function BookingPanel({ fromPrice }: { fromPrice?: number }) {
-  const { name, checkin, checkout, total, live, dogs } = useStay();
+  const { name, checkin, checkout, total, live, loading, dogs } = useStay();
   const ready = Boolean(checkin && checkout);
   const [sheet, setSheet] = useState(false);
 
@@ -277,6 +289,10 @@ export function BookingPanel({ fromPrice }: { fromPrice?: number }) {
             {ready && total != null && live ? (
               <p className="font-display text-xl whitespace-nowrap text-heather-900">
                 {money(total + DOG_FEE * dogs)} <span className="font-sans text-sm text-ink-600">total</span>
+              </p>
+            ) : ready && loading ? (
+              <p className="flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-heather-700" aria-live="polite">
+                <Loader2 className="size-4 animate-spin" aria-hidden /> Checking live rates…
               </p>
             ) : fromPrice ? (
               <p className="font-display text-xl whitespace-nowrap text-heather-900">
