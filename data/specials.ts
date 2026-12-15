@@ -3,7 +3,6 @@
  * (the owner has no staff to have things waiting in the cabin).
  *
  * TODO(client):
- * - A photo of the log chapel at Creekwalk Inn at Whisperwood Farm for the elopement special.
  * - Midweek $499: does it apply to every cabin, including Mountain Laurel?
  * - 7-for-6: does WebRez apply it automatically online? Until confirmed, it's booked by phone/text.
  */
@@ -31,7 +30,8 @@ export type Special = {
   terms: string;
   /** How guests take it up. */
   cta: "inquire" | "phone" | "phone-or-check";
-  image: { src: string; alt: string };
+  /** `position`: CSS object-position, to keep the subject in frame in the tall and wide crops. */
+  image: { src: string; alt: string; position?: string };
 };
 
 export const specials: Special[] = [
@@ -56,7 +56,8 @@ export const specials: Special[] = [
     terms:
       "Elopement Ceremony Add-On: $599. Available exclusively with a stay of five nights or more at Gatlinburg Adventure Cabins. Cabin accommodations are booked separately. Guests travel to Creekwalk Inn at Whisperwood Farm for the ceremony.",
     cta: "inquire",
-    image: { src: "/images/property/02.jpg", alt: "A still mountain pool reflecting gold and orange fall trees" },
+    // The owner's photo of the log chapel (Dec 2026); kept low so the couple stays in the wide phone crop.
+    image: { src: "/images/specials/log-chapel-doors.jpg", alt: "A bride and groom on the steps of the log chapel at Creekwalk Inn at Whisperwood Farm, its tall doors open behind them", position: "center 75%" },
   },
   {
     id: "midweek",

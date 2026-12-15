@@ -68,12 +68,12 @@ function SpecialSection({ s, i }: { s: Special; i: number }) {
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-20 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-14 lg:py-28">
         {/* Photo: stays in view beside the longer copy on desktop */}
         <Reveal className={`lg:sticky lg:top-28 ${i % 2 ? "lg:order-2" : ""}`}>
-          <figure className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-heather-950 lg:aspect-[4/5]">
-            <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="-z-10 object-cover" />
+          <figure className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-heather-950 ring-1 ring-vellum lg:aspect-[4/5]">
+            <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="-z-10 object-cover" style={s.image.position ? { objectPosition: s.image.position } : undefined} />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(42_32_48/0.65),transparent_45%)]" aria-hidden />
             {/* Price on a frosted panel */}
-            <figcaption className="absolute bottom-4 left-4 rounded-[1.25rem] border border-paper/15 bg-heather-950/55 px-5 py-3 text-paper backdrop-blur-md">
-              <span className="block font-display text-4xl leading-none">{s.price.value}</span>
+            <figcaption className="absolute top-3 left-3 rounded-[1.25rem] border border-paper/15 bg-heather-950/55 px-4 py-2.5 text-paper backdrop-blur-md lg:top-auto lg:bottom-4 lg:left-4 lg:px-5 lg:py-3">
+              <span className="block font-display text-3xl leading-none lg:text-4xl">{s.price.value}</span>
               <span className="mt-1 block text-xs text-paper/75">{s.price.label}</span>
             </figcaption>
           </figure>
