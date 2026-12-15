@@ -198,7 +198,9 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
           rel="noopener"
           className="group mt-5 flex w-full items-center justify-between gap-3 rounded-full bg-heather-900 py-2 pr-2 pl-6 font-semibold text-paper transition hover:bg-heather-700"
         >
-          Book now
+          <span>
+            Book now<span className="sr-only"> (opens in a new tab)</span>
+          </span>
           <span className="grid size-10 place-items-center rounded-full bg-paper text-heather-900 transition-transform group-hover:translate-x-0.5">
             <ArrowUpRight className="size-4" aria-hidden />
           </span>
@@ -216,7 +218,7 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
 
       <p className="mt-4 text-sm leading-relaxed text-ink-600">
         {ready
-          ? `You'll finish on our secure WebRezPro booking page. Choose ${name} there to confirm; taxes are added at checkout.`
+          ? `Booking opens our secure WebRezPro page in a new tab, so this page stays open. Choose ${name} there to confirm; taxes are added at checkout.`
           : "Pick check-in and checkout to see live nightly rates and your total."}
       </p>
       <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-ink-600">
@@ -289,7 +291,7 @@ export function BookingPanel({ fromPrice }: { fromPrice?: number }) {
           </div>
           {ready ? (
             <a href={bookingUrl(checkin, checkout)} target="_blank" rel="noopener" className="shrink-0 rounded-full bg-heather-900 px-5 py-3 font-semibold text-paper">
-              Book now
+              Book now<span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
             <button type="button" onClick={() => setSheet(true)} className="shrink-0 rounded-full bg-heather-900 px-5 py-3 font-semibold text-paper">
