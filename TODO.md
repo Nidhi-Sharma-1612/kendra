@@ -67,6 +67,14 @@ Text lives in the admin panel (Specials → enhancements); the code defaults in
 - [ ] **WebRez:** change the "Home" link from creekwalkinn.com to agatlinburgcabin.com; ask whether a per-cabin booking link exists.
 - [ ] **Domain access** for agatlinburgcabin.com, to verify it in Resend for the contact form.
 
+## Move to GoDaddy (domain) + Hostinger (hosting)
+The site is on the temporary domain kendra.weblaucher.com until then.
+- [ ] **Hostinger plan must run Node.js** (Business/Cloud "Node.js apps" or a VPS). Basic shared hosting won't run this Next.js site.
+- [ ] Copy the environment variables to Hostinger (admin panel API URL/key; Resend settings once set up).
+- [ ] At GoDaddy, point agatlinburgcabin.com (and www) to Hostinger (needs Kendra's domain access).
+- [ ] After the move, check: live rates and search, Book now → WebRez, old-URL redirects, contact form, admin "Refresh site".
+- [ ] Pre-warm WebRez rates on a schedule (GitHub Actions calling a warm-up route) so first visits aren't slow; update its URL after the move.
+
 ## Before launch
 - [ ] **Resend for the contact form**: add `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`
   (a domain verified in Resend) to the host. Without the key, the form runs in demo mode and sends nothing.

@@ -1,0 +1,62 @@
+# Keeps the site's WebRez rate cache warm so guests never wait on WebRez.
+#
+# WebRez's rate feed takes 20+ seconds to answer a month the site hasn't fetched recently. Every
+# rate lookup on the site (search calendar, /cabins results, cabin booking cards) shares one cache
+# keyed by month, so calling the existing endpoints on a schedule keeps each month ready.
+#
+# Site address: set the repository variable SITE_URL (Settings → Secrets and variables → Actions →
+# Variables) when the site moves to agatlinburgcabin.com. Until then it uses the temporary domain.
+#
+# Note: GitHub pauses scheduled workflows in public repos after 60 days without a commit. If that
+# happens, re-enable it under Actions → "Warm WebRez rates" → Enable workflow.
+
+name: Warm WebRez rates
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # every 30 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch: # "Run workflow" button for a manual warm-up
+
+concurrency:
+  group: warm-rates
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://kendra.weblaucher.com' }}
+      MONTHS: 12
+    steps:
+      - name: Warm the next 12 months of rates
+        run: |
+          set -u
+          site="${SITE_URL%/}"
+          # 1st of this month and the next 11 (the cache is keyed by the 1st of the month).
+          for i in $(seq 0 $((MONTHS - 1))); do
+            date -u -d "$(date -u +%Y-%m-01) +${i} month" +%Y-%m-01
+          done > months.txt
+
+          warm() {
+            start="$1"
+            out=$(curl -s -o /dev/null -m 180 -w "%{http_code} %{time_total}" "${site}/api/availability?start=${start}") || out="000 timeout"
+            echo "${start}  ${out}s"
+          }
+          export -f warm
+          export site
+          # A few at a time, to be gentle with WebRez.
+          xargs -P 3 -I{} bash -c 'warm {}' < months.txt | sort | tee results.txt
+
+          # Homepage and /cabins use today's "from $X / night" prices.
+          for path in / /cabins; do
+            curl -s -o /dev/null -m 120 -w "${path}  %{http_code} %{time_total}s\n" "${site}${path}" || echo "${path}  timeout"
+          done
+
+      - name: Summary
+        run: |
+          ok=$(grep -c '^[0-9-]*  200 ' results.txt || true)
+          total=$(wc -l < results.txt)
+          echo "Warmed ${ok}/${total} months" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Fail only if nothing worked (site down or wrong SITE_URL), so a slow month doesn't spam alerts.
+          [ "$ok" -gt 0 ]
