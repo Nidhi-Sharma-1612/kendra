@@ -2,9 +2,9 @@
  * Specials, exactly as the owner sent them (Dec 2026). Only these three; no in-cabin add-ons
  * (the owner has no staff to have things waiting in the cabin).
  *
- * TODO(client):
- * - Midweek $499: does it apply to every cabin, including Mountain Laurel?
- * - 7-for-6: does WebRez apply it automatically online? Until confirmed, it's booked by phone/text.
+ * Owner's answers (Dec 2026): the midweek special is for the studio cabins only (not Mountain
+ * Laurel) and is booked by phone or text. The week special applies to every cabin: guests book
+ * online, then call right away so the owner can find the booking and apply the free night.
  */
 
 export type Special = {
@@ -28,8 +28,10 @@ export type Special = {
   signoff?: string;
   /** Fine print. */
   terms: string;
+  /** Optional "how to book" note shown above the buttons. */
+  howToBook?: string;
   /** How guests take it up. */
-  cta: "inquire" | "phone" | "phone-or-check";
+  cta: "inquire" | "phone" | "book-then-call";
   /** `position`: CSS object-position, to keep the subject in frame in the tall and wide crops. */
   image: { src: string; alt: string; position?: string };
 };
@@ -72,7 +74,7 @@ export const specials: Special[] = [
     ],
     includes: {
       heading: "Your Midweek Special:",
-      items: ["$499 for 4 nights", "Sunday check-in, Thursday check-out", "Available January through June", "Holiday weeks excluded", "Book exclusively by phone or text!"],
+      items: ["$499 for 4 nights", "Studio cabins only (not available for Mountain Laurel)", "Sunday check-in, Thursday check-out", "Available January through June", "Holiday weeks excluded", "Book exclusively by phone or text!"],
     },
     closing: "Give us a call or send us a text to reserve your midweek mountain getaway!",
     terms: "Subject to availability. Cannot be booked online.",
@@ -94,7 +96,8 @@ export const specials: Special[] = [
     closing: "More time to explore. More time together. More reasons to stay a little longer.",
     terms:
       "Subject to availability. The complimentary night will be the night with the lowest nightly rental rate during your stay. Holiday weeks and the months of July and October are excluded. Cannot be combined with other specials.",
-    cta: "phone-or-check",
+    howToBook: "Available for all of our cabins. Book your seven nights online, then call or text us right away so we can find your booking and apply your free night.",
+    cta: "book-then-call",
     image: { src: "/images/property/05.jpg", alt: "Layers of Smoky Mountain ridges in fall color, seen from the property" },
   },
 ];

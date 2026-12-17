@@ -2,8 +2,8 @@
  * The twelve cabins at location 1261 in WebRezPro.
  *
  * Facts (guests, bedrooms, baths, pets, amenities, WebRez IDs) come from the WebRezPro booking
- * page (webrez-export/cabins.json). Taglines and stories are draft copy written from the photos
- * and WebRez captions; the owner is sending one or two unique details per cabin to refine them.
+ * page (webrez-export/cabins.json). Stories are the owner's own descriptions, word for word
+ * (Dec 2026); taglines are ours, written to match them.
  * Photos are curated from the owner's Dropbox (scripts/photo-picks.json → public/images/<slug>).
  */
 
@@ -69,12 +69,9 @@ export const amenitiesFor = (c: Cabin): string[] =>
       ]
     : [...STUDIO_AMENITIES, ...(c.pets ? ["Dogs welcome: $50 each, up to 2"] : [])];
 
-// TODO(client): the owner is sending a unique description per cabin. All studios share the same
-// floor plan and amenities, so until then the highlights are the shared trio below.
+// Studios share the same floor plan and amenities, so they share these highlights.
 const STUDIO_HIGHLIGHTS = ["Private hot tub on the deck", "Heart-shaped jacuzzi for two", "Wood-burning stone fireplace"];
 
-const studioStoryTail =
-  "Inside, the whole cabin is one warm, knotty-pine room: a king bed facing the fireplace, a heart-shaped jacuzzi a few steps away, and a full kitchen for slow breakfasts. Outside, your own hot tub waits on the deck, with nothing but forest beyond the railing.";
 
 export const cabins: Cabin[] = [
   {
@@ -91,8 +88,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Halesia tetraptera", motif: "bell", note: "Carolina silverbell, whose white bells hang from the branches each April" },
     tagline: "A steep-roofed A-frame under tall hardwoods",
     story: [
-      "Silver Bell sits beneath a canopy of tall hardwoods, its peaked roof and red doors tucked into the green. A covered deck wraps the side of the cabin, with a porch swing and a hot tub looking straight into the trees.",
-      studioStoryTail,
+      "Tucked beneath a canopy of towering hardwoods, Silver Bell is a little storybook hideaway for two. A handcrafted king bed, soaring wood ceilings and a beautiful stone fireplace give this authentic log A-frame its mountain charm. Enjoy a fireside soak in the red heart-shaped Jacuzzi, or slip away to your private hot tub surrounded by trees. A full kitchen and three-sided wraparound deck make staying in especially tempting.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 14,
@@ -112,8 +108,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Rudbeckia laciniata", motif: "ray", note: "Golden glow, a tall coneflower that lights up summer clearings" },
     tagline: "Firelight, a heart-shaped jacuzzi and an open-air hot tub",
     story: [
-      "Golden Glow is all about the light: late sun through the trees on its open deck, and firelight from a floor-to-ceiling stacked-stone hearth inside. The hot tub sits out in the open, so you can soak under the stars.",
-      studioStoryTail,
+      "Golden Glow lives up to its name, with warm honey-colored wood and the soft glow of a wood-burning fireplace. This romantic studio features a handcrafted king bed, a teal heart-shaped Jacuzzi for fireside baths and a full kitchen for leisurely mornings together. Step onto your wraparound deck and enjoy a private, open-air hot tub beneath the mountain sky.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 14,
@@ -133,8 +128,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Passiflora incarnata", motif: "five", note: "Maypop, the native passionflower with its crown of purple filaments" },
     tagline: "Swing beside the hot tub, then fall into firelight",
     story: [
-      "Passion Flower's covered deck holds a hanging porch swing right beside the hot tub, so one of you can swing while the other soaks. Fall color crowds the railing in October.",
-      studioStoryTail,
+      "Made for honeymoons, anniversaries and a little time away from the world, Passion Flower brings romance to the woods. Share a swing on the back deck, soak in your private hot tub or spend the evening beside a crackling fire. Inside, a rustic king bed, red heart-shaped Jacuzzi, full kitchen and cathedral ceilings complete this charming log cabin for two.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 13,
@@ -154,8 +148,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Gaultheria procumbens", motif: "berry", note: "Teaberry, the wintergreen groundcover with bright red berries" },
     tagline: "A pet-friendly cabin raised among the trees",
     story: [
-      "Teaberry stands on tall supports among the trees, with stairs up to a deck where the hot tub sits under falling leaves. It is one of four cabins where your dog is welcome too.",
-      studioStoryTail,
+      "Nestled among the trees, Teaberry feels a little like having your own grown-up treehouse. Rich wood interiors, touches of red and a handcrafted king bed create a cozy mountain retreat. Enjoy breakfast from your full kitchen, wander around the three-sided deck and settle into your private hot tub surrounded by forest. A heart-shaped Jacuzzi beside the fire makes evenings especially romantic. Your four-legged adventurer is welcome, too!",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -175,8 +168,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Rosa rubiginosa", motif: "five", note: "Sweetbriar rose, whose leaves smell of green apples after rain" },
     tagline: "A classic Smoky Mountain A-frame with a green front door",
     story: [
-      "Sweetbriar is the storybook A-frame: steep roof, green front door, and a deck with a hot tub, a swing and a charcoal grill. Inside, rocking chairs pull up to a wood-burning fire.",
-      studioStoryTail,
+      "With its steeply pitched roof and charming green front door, Sweetbriar looks as though it belongs in a woodland fairy tale. Spend your mornings on the porch swing and your evenings in the private hot tub. Inside this authentic log studio, two rocking chairs face the wood-burning fireplace, with a king bed, fireside heart-shaped Jacuzzi and full kitchen just steps away. Bring your sweetheart and your pup along for the adventure.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -196,8 +188,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Digitalis purpurea", motif: "spike", note: "Foxglove, tall spires of speckled bells beloved by bumblebees" },
     tagline: "A long deck in a sea of green",
     story: [
-      "Foxglove's long deck runs out into the canopy, with a porch swing under a lattice roof and a hot tub just outside the sliding doors. From the property, the Smokies roll away in blue ridges.",
-      studioStoryTail,
+      "Follow the mountain drive into the woods and discover Foxglove, a romantic little A-frame surrounded by nature. Its long wraparound deck invites you to linger over morning coffee, sway on the porch swing or soak in your private hot tub beneath the trees. Inside, a handcrafted king bed, full kitchen and red heart-shaped Jacuzzi beside a towering stone fireplace make this an especially inviting escape for two.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 13,
@@ -217,8 +208,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Pycnanthemum", motif: "sprig", note: "Mountain mint, silvery and fragrant, a favorite of pollinators" },
     tagline: "Rockers by the fire, a swing by the hot tub",
     story: [
-      "Mountain Mint looks out over the treetops toward ridge after ridge of forest. Its deck pairs a hot tub with a wooden swing, and inside, two rockers face a stone fireplace.",
-      studioStoryTail,
+      "There’s something refreshing about waking up in the mountains with nowhere you need to be. At Mountain Mint, enjoy the wooded surroundings from your porch swing, take a quiet soak in the private hot tub or curl up beside the fire. This authentic log A-frame features a rustic king bed, full kitchen, three-sided wraparound deck and a heart-shaped Jacuzzi made for long, fireside baths together.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -236,10 +226,9 @@ export const cabins: Cabin[] = [
     bed: "King tree bed",
     pets: true,
     botanical: { latin: "Pinus strobus", motif: "needle", note: "Eastern white pine, soft needles in bundles of five" },
-    tagline: "Pet-friendly, with a wide front porch and a covered hot tub",
+    tagline: "Pet-friendly, with a porch swing and tall forest windows",
     story: [
-      "Pine Needle greets you with a wide front porch and a covered deck where the hot tub sits beside a hanging swing. It is one of four cabins where your dog is welcome too.",
-      studioStoryTail,
+      "Surrounded by the sights and sounds of the forest, Pine Needle invites you to slow down and enjoy mountain life. Spend your mornings on the porch swing and your evenings soaking in the private hot tub on your wraparound deck. Inside, tall windows, a handcrafted king bed, full kitchen and a red heart-shaped Jacuzzi beside the stone fireplace create a romantic woodland retreat. Dogs are welcome to join you.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 13,
@@ -259,8 +248,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Stewartia ovata", motif: "five", note: "Mountain camellia, a rare native shrub with white, silk-like summer blooms" },
     tagline: "A heart-shaped jacuzzi, a stone hearth and a hand-carved sign",
     story: [
-      "Mountain Camellia sits beside a walking trail in deep green woods, its name hand-carved on a sign by the door. The deck has a porch swing and a hot tub; inside, rockers face a tall stone fireplace.",
-      studioStoryTail,
+      "Look for the hand-carved Mountain Camellia sign tucked into the woods. This charming log hideaway is a wonderful choice for couples who love exploring together. After a day on the trails, return to your private hot tub and porch swing, prepare dinner in your full kitchen and enjoy a fireside bath in the beautiful teal heart-shaped Jacuzzi. A handcrafted king bed awaits beneath the vaulted wood ceiling.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -278,10 +266,9 @@ export const cabins: Cabin[] = [
     bed: "King tree bed",
     pets: false,
     botanical: { latin: "Myosotis", motif: "five", note: "Forget-me-not, tiny sky-blue flowers with golden eyes" },
-    tagline: "A treetop A-frame with mountain and garden views",
+    tagline: "Perched in the treetops, with glimpses of the mountains",
     story: [
-      "Forget Me Not is perched high, an A-frame whose deck sits right in the treetops. The hot tub is out in the open with mountain and garden views, and string lights frame the stone fireplace inside.",
-      studioStoryTail,
+      "Perched among the treetops, Forget Me Not is a fitting place to make a few unforgettable memories. Enjoy glimpses of the mountains from your wraparound deck and soak beneath the open sky in your private hot tub. Inside, the warm glow of a wood-burning fireplace, a handcrafted king bed, full kitchen and a fireside heart-shaped Jacuzzi set the scene for a romantic getaway.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -301,8 +288,7 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Vaccinium", motif: "berry", note: "Wild mountain blueberry, ripening on the ridges in late summer" },
     tagline: "Up the stairs, into the canopy",
     story: [
-      "Mountain Berry stands tall on its stilts, with a staircase up to the deck and its hot tub among the branches. In fall the whole hillside turns gold and red around it.",
-      studioStoryTail,
+      "Climb the steps to Mountain Berry and leave the everyday world a little farther below. Elevated among the trees, this storybook A-frame offers a wonderful sense of escape as the seasons change around you. Enjoy a private hot tub, porch swing and peaceful woodland surroundings. Inside, a beautiful log king bed, full kitchen, wood-burning fireplace and heart-shaped Jacuzzi make it easy to settle in together.",
     ],
     highlights: STUDIO_HIGHLIGHTS,
     photoCount: 12,
@@ -322,8 +308,8 @@ export const cabins: Cabin[] = [
     botanical: { latin: "Kalmia latifolia", motif: "five", note: "Mountain laurel, whose pink-white cups bloom across the Smokies in May" },
     tagline: "Our two-bedroom family cabin, with a gazebo hot tub",
     story: [
-      "Mountain Laurel is the mountain's biggest cabin: a two-story log home with a wrap-around covered porch, rocking chairs and a hot tub under its own gazebo.",
-      "Upstairs is a romantic king suite with a heart-shaped jacuzzi; downstairs there's a queen bedroom, a living room around a stone fireplace, a full kitchen and room at the table for everyone. Children are welcome.",
+      "Our largest wildflower, Mountain Laurel brings the charm of a traditional Smoky Mountain log home to a getaway you can share with family or friends. Gather around the stone fireplace, prepare meals together in the full kitchen and enjoy the rocking chairs on the wraparound porch.",
+      "Upstairs, a romantic king suite features its own heart-shaped Jacuzzi, while a downstairs queen bedroom offers additional privacy. Just outside, a private hot tub beneath a woodland gazebo makes a wonderful ending to a day of mountain adventures.",
     ],
     highlights: ["Two bedrooms, two baths", "Family-friendly: children welcome", "Hot tub under a gazebo"],
     photoCount: 15,

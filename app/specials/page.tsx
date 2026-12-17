@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, CalendarDays, Check, Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, Check, Info, Mail, MessageSquare, Phone } from "lucide-react";
 import { site } from "@/data/site";
 import { specials, type Special } from "@/data/specials";
 import { Reveal } from "@/components/ui/Reveal";
@@ -43,6 +43,22 @@ function Actions({ cta }: { cta: Special["cta"] }) {
       </>
     );
   }
+  if (cta === "book-then-call") {
+    // Book online first, then call or text so the owner can apply the free night.
+    return (
+      <>
+        <Link href="/cabins" className="group inline-flex items-center gap-3 rounded-full bg-heather-900 py-2 pr-2 pl-6 text-sm font-semibold text-paper transition hover:bg-heather-700">
+          <CalendarDays className="size-4" aria-hidden /> Find your week
+          <span className="grid size-9 place-items-center rounded-full bg-paper text-heather-900 transition-transform group-hover:translate-x-0.5">
+            <ArrowRight className="size-4" aria-hidden />
+          </span>
+        </Link>
+        <a href={site.phoneHref} className={secondary}>
+          <Phone className="size-4" aria-hidden /> Then call or text {site.phone}
+        </a>
+      </>
+    );
+  }
   return (
     <>
       <a href={site.phoneHref} className={primary}>
@@ -51,11 +67,6 @@ function Actions({ cta }: { cta: Special["cta"] }) {
       <a href={site.smsHref} className={secondary}>
         <MessageSquare className="size-4" aria-hidden /> Text us
       </a>
-      {cta === "phone-or-check" && (
-        <Link href="/cabins" className={`${pill} text-heather-700 hover:text-heather-900`}>
-          <CalendarDays className="size-4" aria-hidden /> Check availability
-        </Link>
-      )}
     </>
   );
 }
@@ -114,6 +125,16 @@ function SpecialSection({ s, i }: { s: Special; i: number }) {
             <p className="font-display text-xl leading-snug text-heather-900 italic">{s.closing}</p>
             {s.signoff && <p className="mt-3 font-display text-xl leading-snug text-blossom-500 italic">{s.signoff}</p>}
           </div>
+
+          {s.howToBook && (
+            <p className="mt-7 flex items-start gap-3 rounded-[1.25rem] bg-blossom-100 p-4 text-sm leading-relaxed text-heather-900">
+              <Info className="mt-0.5 size-4 shrink-0 text-blossom-500" aria-hidden />
+              <span>
+                <span className="font-semibold">How to book: </span>
+                {s.howToBook}
+              </span>
+            </p>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Actions cta={s.cta} />

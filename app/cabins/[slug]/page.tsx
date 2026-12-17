@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import {
   Bath,
   BedDouble,
+  Car,
+  Footprints,
   CalendarX2,
   ChevronRight,
   Coffee,
@@ -58,6 +60,14 @@ export async function generateMetadata({ params }: PageProps<"/cabins/[slug]">):
     openGraph: { images: [cover(cabin)] },
   };
 }
+
+/** The owner's sections for every cabin page (Dec 2026), shown beneath each cabin's description. */
+const PRESERVE = [
+  "Your cabin is tucked away on our private 30-acre wilderness preserve, high on a wooded bluff above the river. Lace up your hiking shoes and follow the trail approximately one mile down the mountain to discover our private stretch of riverfront, where you can explore, splash in the water or simply enjoy the sounds of nature.",
+  "We're approximately 12 miles from both downtown Gatlinburg and Pigeon Forge, giving you the best of both worlds — mountain solitude and the excitement of your favorite Smokies adventures.",
+];
+const GETTING_HERE =
+  "Our cabins are located on steep, winding mountain roads, including stretches of gravel. Most of the year, a two-wheel-drive vehicle is perfectly suitable. During rainy, muddy, snowy or icy conditions, four-wheel drive or tire chains may be necessary. Guests are responsible for having transportation appropriate for mountain conditions.";
 
 /** Icon for an amenity line, matched by keyword. */
 function amenityIcon(a: string): LucideIcon {
@@ -139,6 +149,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
 
   const sections = [
     { id: "overview", label: "Overview" },
+    { id: "preserve", label: "The preserve" },
     { id: "sleeping", label: "Sleeping" },
     { id: "amenities", label: "Amenities" },
     { id: "know", label: "Things to know" },
@@ -218,7 +229,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
 
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-600">
                 {cabin.story.map((p, i) => (
-                  <p key={i} className={i === 0 ? "font-display text-[1.6rem] leading-snug text-heather-900" : ""}>
+                  <p key={i} className={i === 0 ? "font-display text-[1.4rem] leading-[1.55] text-heather-900" : ""}>
                     {p}
                   </p>
                 ))}
@@ -246,6 +257,37 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
                   <span className="mt-1 block font-display text-lg text-heather-900 italic">{cabin.botanical.latin}</span>
                   {cabin.botanical.note}.
                 </p>
+              </div>
+            </Section>
+
+            {/* The preserve and getting here: the owner's text, on every cabin page */}
+            <Section id="preserve" eyebrow="The preserve" title="Discover Wildflower Wilderness">
+              <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-start">
+                <div className="space-y-4 text-lg leading-relaxed text-ink-600">
+                  {PRESERVE.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  <Link href="/the-property" className="inline-flex items-center gap-2 text-base font-semibold text-heather-700 underline-offset-4 hover:underline">
+                    <Footprints className="size-4" aria-hidden /> Explore the preserve
+                  </Link>
+                </div>
+                <figure className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-heather-950 md:aspect-[4/5]">
+                  <Image src="/images/property/15.jpg" alt="Clear water running over river rocks at the bottom of the preserve's trail" fill sizes="(min-width: 1024px) 22vw, (min-width: 768px) 40vw, 92vw" className="-z-10 object-cover" />
+                  <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(42_32_48/0.55),transparent_45%)]" aria-hidden />
+                  <figcaption className="absolute bottom-3 left-3 rounded-full border border-paper/20 bg-heather-950/50 px-3.5 py-1 font-display text-sm text-paper italic backdrop-blur-md">
+                    Our private riverfront
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-4 rounded-[1.5rem] border border-vellum bg-paper-deep/60 p-6 sm:flex-row sm:gap-5 sm:p-7">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-blossom-100 text-blossom-500">
+                  <Car className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-display text-2xl leading-tight text-heather-900">Getting Here Is Part of the Adventure</h3>
+                  <p className="mt-2 leading-relaxed text-ink-600">{GETTING_HERE}</p>
+                </div>
               </div>
             </Section>
 
@@ -305,7 +347,6 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
                       <KeyRound className="mr-1.5 inline size-4 text-blossom-500" aria-hidden />
                       Electronic check-in; details are sent before you arrive
                     </li>
-                    <li>Steep, winding roads, gravel in places; 4WD and/or chains may be needed in rain, mud, ice or snow</li>
                     <li>Wooden stairs up to the deck</li>
                   </ul>
                 </KnowCard>
