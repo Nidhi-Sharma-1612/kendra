@@ -13,6 +13,8 @@ import type { Night } from "@/lib/webrez";
 type Stay = {
   slug: string;
   name: string;
+  /** WebRezPro room type (invtype_id), so "Book now" opens on this cabin. */
+  webrezId: number;
   sleeps: number;
   petsAllowed: boolean;
   guests: number;
@@ -38,6 +40,7 @@ export const iso = (d: Date) => format(d, "yyyy-MM-dd");
 type ProviderProps = {
   slug: string;
   name: string;
+  webrezId: number;
   sleeps: number;
   petsAllowed: boolean;
   initialCheckin?: string;
@@ -46,7 +49,7 @@ type ProviderProps = {
   children: React.ReactNode;
 };
 
-export function StayProvider({ slug, name, sleeps, petsAllowed, initialCheckin, initialCheckout, initialGuests, children }: ProviderProps) {
+export function StayProvider({ slug, name, webrezId, sleeps, petsAllowed, initialCheckin, initialCheckout, initialGuests, children }: ProviderProps) {
   const [guests, setGuests] = useState(Math.min(Math.max(initialGuests ?? 2, 1), sleeps));
   const [dogs, setDogs] = useState(0);
   const [nights, setNights] = useState<Map<string, Night>>(new Map());
@@ -110,6 +113,7 @@ export function StayProvider({ slug, name, sleeps, petsAllowed, initialCheckin, 
     return {
       slug,
       name,
+      webrezId,
       sleeps,
       petsAllowed,
       guests,
@@ -129,7 +133,7 @@ export function StayProvider({ slug, name, sleeps, petsAllowed, initialCheckin, 
       total,
       nightCount,
     };
-  }, [slug, name, sleeps, petsAllowed, guests, dogs, nights, live, pending, checkin, checkout, ensureMonth]);
+  }, [slug, name, webrezId, sleeps, petsAllowed, guests, dogs, nights, live, pending, checkin, checkout, ensureMonth]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

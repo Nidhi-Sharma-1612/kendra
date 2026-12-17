@@ -109,7 +109,7 @@ const guestLabel = (guests: number, dogs: number) => `${guests} guest${guests > 
 
 /** Dates + guests fields, live total and the hand-off to WebRezPro. `inline` shows the calendar in place (mobile sheet). */
 function BookingForm({ inline = false }: { inline?: boolean }) {
-  const { name, checkin, checkout, total, nightCount, live, loading, guests, dogs } = useStay();
+  const { name, webrezId, checkin, checkout, total, nightCount, live, loading, guests, dogs } = useStay();
   // WebRez can take ~20s for a month we haven't fetched recently: say so instead of "On next step".
   const checking = total == null && loading;
   const [panel, setPanel] = useState<Panel>(inline ? "dates" : null);
@@ -205,7 +205,7 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
 
       {ready ? (
         <a
-          href={bookingUrl(checkin, checkout)}
+          href={bookingUrl(webrezId, checkin, checkout, guests)}
           target="_blank"
           rel="noopener"
           className="group mt-5 flex w-full items-center justify-between gap-3 rounded-full bg-heather-900 py-2 pr-2 pl-6 font-semibold text-paper transition hover:bg-heather-700"
@@ -230,7 +230,7 @@ function BookingForm({ inline = false }: { inline?: boolean }) {
 
       <p className="mt-4 text-sm leading-relaxed text-ink-600">
         {ready
-          ? `Booking opens our secure WebRezPro page in a new tab, so this page stays open. Choose ${name} there to confirm; taxes are added at checkout.`
+          ? `Booking opens our secure WebRezPro page in a new tab, so this page stays open. It opens on ${name} with your dates and guests; taxes are added at checkout.`
           : "Pick check-in and checkout to see live nightly rates and your total."}
       </p>
       <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-ink-600">
@@ -265,7 +265,7 @@ function PriceHeading({ fromPrice }: { fromPrice?: number }) {
 
 /** Sticky booking card (desktop) + bottom bar and full-screen sheet (mobile). Same layout as Vacay's. */
 export function BookingPanel({ fromPrice }: { fromPrice?: number }) {
-  const { name, checkin, checkout, total, live, loading, dogs } = useStay();
+  const { name, webrezId, checkin, checkout, total, live, loading, guests, dogs } = useStay();
   const ready = Boolean(checkin && checkout);
   const [sheet, setSheet] = useState(false);
 
@@ -306,7 +306,7 @@ export function BookingPanel({ fromPrice }: { fromPrice?: number }) {
             </button>
           </div>
           {ready ? (
-            <a href={bookingUrl(checkin, checkout)} target="_blank" rel="noopener" className="shrink-0 rounded-full bg-heather-900 px-5 py-3 font-semibold text-paper">
+            <a href={bookingUrl(webrezId, checkin, checkout, guests)} target="_blank" rel="noopener" className="shrink-0 rounded-full bg-heather-900 px-5 py-3 font-semibold text-paper">
               Book now<span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (

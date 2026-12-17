@@ -168,6 +168,7 @@ export default async function CabinPage({ params, searchParams }: PageProps<"/ca
     <StayProvider
       slug={cabin.slug}
       name={cabin.name}
+      webrezId={cabin.webrezId}
       sleeps={cabin.sleeps}
       petsAllowed={cabin.pets}
       initialCheckin={search?.checkin}
