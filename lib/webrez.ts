@@ -149,16 +149,34 @@ export async function getSiteAvailability(ids: number[], startISO: string): Prom
     .filter((n) => n.date >= startISO);
 }
 
-/** Lowest available nightly rate per cabin over the next ~2 months, keyed by WebRez ID. */
+/** Resolve to `fallback` if `p` takes longer than `ms`. `p` keeps running, so its fetch still fills the cache. */
+const within = <T,>(p: Promise<T>, ms: number, fallback: T): Promise<T> =>
+  Promise.race([p, new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms))]);
+
+const monthStart = (offset: number) => {
+  const d = new Date();
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + offset, 1)).toISOString().slice(0, 10);
+};
+
+/**
+ * Lowest available nightly rate per cabin from today through about the next two months, keyed by
+ * WebRez ID. Reads the same month windows the warm-rates workflow refreshes (this month and next),
+ * so pages hit a warm cache. Pages never wait more than a few seconds: if WebRez is slow, the
+ * "from" prices are simply left off this render.
+ */
 export async function getFromPrices(ids: number[]): Promise<Record<number, number>> {
-  const feed = await fetchWindow(todayISO());
-  const days = feed?.date_data ?? {};
+  const today = todayISO();
+  const feeds = await within(Promise.all([fetchWindow(monthStart(0)), fetchWindow(monthStart(1))]), 5000, [null, null]);
   const out: Record<number, number> = {};
-  for (const key of Object.keys(days)) {
-    for (const id of ids) {
-      const d = days[key]?.[String(id)];
-      if (!d || d.past_date || !(d.num_avail && d.num_avail > 0) || typeof d.cost !== "number") continue;
-      out[id] = Math.min(out[id] ?? Infinity, Math.round(d.cost));
+  for (const feed of feeds) {
+    const days = feed?.date_data ?? {};
+    for (const key of Object.keys(days)) {
+      if (dashed(key) < today) continue;
+      for (const id of ids) {
+        const d = days[key]?.[String(id)];
+        if (!d || d.past_date || !(d.num_avail && d.num_avail > 0) || typeof d.cost !== "number") continue;
+        out[id] = Math.min(out[id] ?? Infinity, Math.round(d.cost));
+      }
     }
   }
   return out;
