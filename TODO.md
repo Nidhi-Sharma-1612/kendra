@@ -10,10 +10,6 @@ Last updated: 2026-12-23. Everything from Kendra's December change lists is done
 - [ ] **Social links** (`data/site.ts` → `social`).
 - [ ] **Akia `hotel_name`** for this site (`components/layout/AkiaChat.tsx` still says "Creekwalk Inn and Cabins").
 
-## Our side
-- [ ] **robots.txt** (`app/robots.ts`): point to the sitemap; don't list the arrival page.
-- [ ] **SEO options** write-up we owe Kendra.
-
 ## Launch (after domain access)
 - [ ] Decide hosting: stay on the current Coolify server, or move to Hostinger (needs a Node.js plan).
 - [ ] Copy environment variables to the host (admin panel API URL/key, Resend).
