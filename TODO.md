@@ -1,6 +1,6 @@
 # Gatlinburg Adventure Cabins: to-do
 
-Last updated: 2026-12-28. Everything from Kendra's December change lists is done and live on kendra.weblaucher.com.
+Last updated: 2026-12-30. Everything from Kendra's December change lists is done and live on kendra.weblaucher.com.
 
 ## Waiting on Kendra
 - [ ] **Domain access** for agatlinburgcabin.com (she's arranging it; blocks launch).
@@ -22,10 +22,11 @@ Last updated: 2026-12-28. Everything from Kendra's December change lists is done
 - [ ] Send Kendra the arrival guide link once it's filled in, for her WebRez confirmation email.
 
 ## Vacay (same client)
-- [ ] **Contact form email:** Kendra sends a Google App Password (Workspace) → add `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER`, `SMTP_PASS`, optional `CONTACT_TO_EMAIL` in Coolify → redeploy → send one real test message and confirm `contact_form_success` fires.
-- [ ] **Booking/revenue tracking:** Kendra checks OwnerRez's settings (or OwnerRez support) for GA4/GTM on its booking and checkout pages.
-- [ ] **Cross-domain:** once the marketing team adds the OwnerRez domains in GA4, add the GA linker parameter to the Book Now redirect (`components/booking/OwnerRezBookingWidget.tsx`, `window.location.assign`).
-- [ ] Fallback if OwnerRez can't track purchases: GA4 Measurement Protocol purchase event from the OwnerRez webhook (needs an API secret from the marketing team).
+- [ ] **Contact form email:** SMTP vars are set in Coolify, but Gmail rejects the login (`535-5.7.8 Username and Password not accepted`): the App Password doesn't match `SMTP_USER`. Asked Kendra which account she created it in, and whether reservations@ is its own account or an alias. Then fix `SMTP_USER`/`SMTP_PASS` (+ `CONTACT_TO_EMAIL=reservations@vacaytothesmokies.com` if the sender differs) → redeploy → one live test message; confirm `contact_form_success` fires.
+- [ ] **Cross-domain:** the marketing team saved vacaytothesmokies.com + ownerrez.com in GA4, but it isn't active on the site: the GTM container never loads the G-YYJ63J4BFH Google tag config, so links to ownerrez.com get no `_gl`. Asked them to fire a Google tag (G-YYJ63J4BFH) on Initialization – All Pages and publish. Then add the linker to the Book Now redirect (`components/booking/OwnerRezBookingWidget.tsx`, `window.location.assign`) and test the path to OwnerRez checkout.
+- [ ] **Marketing team:** trigger `generate_lead` from `contact_form_success` (it currently fires on failed submits too).
 - [ ] Same-day check-in in search suggestions: OK, or start suggestions from tomorrow? (Asked Kendra.)
 - [ ] Valentine's special timing (admin Start/End date); no answer yet.
 - [ ] Separate Akia form for her other locations; waiting on Kendra.
+
+Done (Vacay, Dec 2026): Kendra added GA to OwnerRez (loads in the booking widget; OwnerRez sends purchase events, so no Measurement Protocol fallback); `/booking/confirmed` removed (redirects home); demo mode no longer thanks guests for unsent messages.
