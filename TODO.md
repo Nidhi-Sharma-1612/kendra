@@ -29,4 +29,10 @@ Last updated: 2026-12-30. Everything from Kendra's December change lists is done
 - [ ] Valentine's special timing (admin Start/End date); no answer yet.
 - [ ] Separate Akia form for her other locations; waiting on Kendra.
 
+## Server (Coolify, srv1965777)
+- [ ] **Backup alerts:** Coolify → Notifications → Email. Send from a Design by Dial company account (else own Gmail + App Password; smtp.gmail.com:465, SSL/TLS, username = the same account). Recipients: me + manager. Tick **Backup Failure** (and Server Unreachable / Disk Usage if listed), leave Backup Success off, send a test.
+- [ ] Check the first scheduled run of the admin-panel-db backup (Dec 31, ~03:00 UTC) and Hostinger's Dec 30 weekly backup.
+
+Backups in place (Dec 30): Hostinger weekly server backups (last 2 kept, stored off the server); admin-panel-db daily at 03:00 UTC, 14 kept locally (test run OK, 153 KB).
+
 Done (Vacay, Dec 2026): Kendra added GA to OwnerRez (loads in the booking widget; OwnerRez sends purchase events, so no Measurement Protocol fallback); `/booking/confirmed` removed (redirects home); demo mode no longer thanks guests for unsent messages.
