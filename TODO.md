@@ -26,7 +26,6 @@ Last updated: 2026-12-28. Everything from Kendra's December change lists is done
 - [ ] **Booking/revenue tracking:** Kendra checks OwnerRez's settings (or OwnerRez support) for GA4/GTM on its booking and checkout pages.
 - [ ] **Cross-domain:** once the marketing team adds the OwnerRez domains in GA4, add the GA linker parameter to the Book Now redirect (`components/booking/OwnerRezBookingWidget.tsx`, `window.location.assign`).
 - [ ] Fallback if OwnerRez can't track purchases: GA4 Measurement Protocol purchase event from the OwnerRez webhook (needs an API secret from the marketing team).
-- [ ] Remove or repurpose the orphaned `/booking/confirmed` page (nothing links to it since the OwnerRez checkout change).
 - [ ] Same-day check-in in search suggestions: OK, or start suggestions from tomorrow? (Asked Kendra.)
 - [ ] Valentine's special timing (admin Start/End date); no answer yet.
 - [ ] Separate Akia form for her other locations; waiting on Kendra.
